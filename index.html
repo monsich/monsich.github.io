@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Меломан. NO RISK = NO FERRARI">
+<meta property="og:type" content="website">
+<meta property="og:title" content="monsik">
+<meta property="og:description" content="Меломан. NO RISK = NO FERRARI">
+<meta property="og:url" content="https://monsich.github.io/">
+<meta property="og:image" content="https://monsich.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/png;base64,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">
+<title>monsik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500&family=Golos+Text:wght@400;500&display=swap">
+<style>
+/* Layout: the black hole is a record with five tracks; the list beside (wide) or below it (phone) lights the matching band. One dark look on purpose. */
+:root {
+  --space: #000; --light: #f6f6f8; --dust: #a9a9b0; --line: #2c2c31;
+  --display: "Unbounded", "Trebuchet MS", sans-serif;
+  --text: "Golos Text", system-ui, sans-serif;
+  color-scheme: dark; background: var(--space);
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 13rem }
+html, body { min-height: 100% }
+body { background: var(--space); color: var(--light); font: 400 1.0625rem/1.55 var(--text);
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 0 }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; pointer-events: none; mix-blend-mode: screen }
+/* on a phone the hole stays on top and the text dives under this shade */
+#shade { position: fixed; inset: 0 0 auto; height: 16.5rem; z-index: 1; pointer-events: none; opacity: 0; background: linear-gradient(var(--space) 78%, transparent) }
+#sky.plain { background: radial-gradient(circle at 50% 24%, #000 4.6rem, #fff 4.7rem, #55555c 5.2rem, #000 10rem) }
+main { position: relative; max-width: 72rem; margin: 0 auto; display: grid; gap: 2rem; padding-block: min(46vh, 100vw) 3rem }
+h1 { font: 500 clamp(2.6rem, 15.5vw, 5rem)/1 var(--display); letter-spacing: -.035em; margin: 0 0 1rem -.05em; white-space: nowrap }
+h2 { font: 400 1rem/1.3 var(--text); color: var(--dust); margin: 0 0 .5rem }
+h1 span { display: inline-block }
+.cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: .5rem } .cap h2 { margin: 0 }
+#hint { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--dust) }
+/* while a clip plays, the top rule of the row is its progress bar */
+#tracks li.play a { border-color: var(--line); background: linear-gradient(var(--light), var(--light)) 0 0 / var(--p, 0%) 2px no-repeat }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+/* one line about the lit track; it changes with the track */
+.bio { margin: 0; min-height: 1.4em; font-size: 1.25rem; line-height: 1.4; color: var(--light); transition: opacity .22s }
+.bio.off { opacity: 0 }
+/* headlights pass over the motto */
+.motto { margin: 0; font: 500 clamp(1.7rem, 8.6vw, 2.5rem)/1.12 var(--display); letter-spacing: -.035em;
+  background: linear-gradient(100deg, #a4a4ac 0 38%, #fff 48% 52%, #a4a4ac 62%) 60% 0 / 320% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pass 5s cubic-bezier(.6, 0, .3, 1) infinite }
+.motto span { display: block; white-space: nowrap }
+@keyframes pass { 0%, 15% { background-position: 100% 0 } 75%, 100% { background-position: 0 0 } }
+ul { list-style: none; margin: 0; padding: 0 }
+li a { display: grid; grid-template-columns: minmax(0, 1fr) 22px; align-items: center; gap: 0 1rem; padding: .8rem 0; border-top: 1px solid var(--line); color: var(--dust); text-decoration: none; transition: color .5s, border-color .5s }
+li b { display: block; font: 500 1.0625rem/1.35 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere }
+li span { font-size: .9375rem }
+li i { display: flex; align-items: flex-end; justify-content: space-between; height: 18px; opacity: 0; transition: opacity .5s }
+li i::before, li i::after, li i em { content: ""; width: 4px; height: 100%; background: var(--light); transform-origin: bottom; transform: scaleY(.4); animation: beat .9s ease-in-out infinite alternate }
+li i em { animation-duration: .6s } li i::after { animation-duration: .75s }
+@keyframes beat { to { transform: scaleY(1) } }
+li.on a { color: var(--light); border-color: var(--light) }
+li.on i { opacity: 1 }
+.tg { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 1rem; padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--line); color: var(--light); text-decoration: none }
+.tg span { grid-column: 1 / -1; font-size: .9375rem; color: var(--dust) }
+.tg b { font: 500 1.625rem/1.25 var(--display); letter-spacing: -.035em }
+.tg svg { width: 26px; height: 26px; margin-bottom: 3px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .35s cubic-bezier(.2, .8, .2, 1) }
+.tg::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--light); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2, .8, .2, 1) }
+.tg:hover::after, .tg:focus-visible::after, .tg:active::after { transform: none }
+.tg:hover svg, .tg:active svg { transform: translate(4px, -4px) }
+/* five quick taps on the motto */
+.motto { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+#car { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; display: none }
+main { transition: opacity .6s }
+body.show main { opacity: 0 } body.show #car { display: block }
+a:focus-visible { outline: 2px solid var(--light); outline-offset: 5px }
+@media (min-width: 800px) { html { scroll-padding-top: 0 } #shade { display: none } h1 { font-size: 4.5rem; margin-bottom: .75rem } li a { padding-block: .5rem } main { grid-template-columns: 25rem; gap: 1.35rem; padding-block: 2rem; min-height: 100vh; align-content: center } #sky.plain { background: radial-gradient(circle at 70% 50%, #000 7rem, #fff 7.1rem, #55555c 8rem, #000 16rem) } }
+/* on a phone the line stays under the hole while the list scrolls */
+@media (max-width: 799.98px) { html { scroll-padding-top: 15rem } header { display: contents } h1 { margin-bottom: -1.25rem }
+  .bio { position: sticky; top: 10.5rem; z-index: 1; padding: .4rem 0 .6rem } .bio.off { opacity: 1; color: transparent } .bio { transition: color .22s } }
+@media (prefers-reduced-motion: reduce) { .motto, li i::before, li i::after, li i em { animation: none } }
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="shade"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="car" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1 aria-label="monsik"><span aria-hidden="true">M</span><span aria-hidden="true">O</span><span aria-hidden="true">N</span><span aria-hidden="true">S</span><span aria-hidden="true">I</span><span aria-hidden="true">K</span></h1>
+    <p class="bio" id="mood">Когда всё идёт как надо.</p>
+  </header>
+  <p class="motto"><span>NO RISK</span><span>= NO FERRARI</span></p>
+  <section>
+    <div class="cap"><h2>Сейчас на повторе</h2><p id="hint" role="status"></p></div>
+    <ul id="tracks">
+      <li data-mood="Когда всё идёт как надо." data-clip="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/4a/a9/804aa964-867f-ecf8-2edd-bc6aabacf880/mzaf_7233037094893341906.plus.aac.p.m4a"><a href="https://music.yandex.ru/search?text=SUPERFRESH%20ELLA%2C%20%D0%A5%D0%9E%D0%9B%D0%9E%D0%94" target="_blank" rel="noopener"><div><b>SUPERFRESH</b><span>ELLA, ХОЛОД</span></div><i aria-hidden="true"><em></em></i></a></li>
+      <li data-mood="Для ночного города." data-clip="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/35/f3/ea35f30a-036e-17df-28aa-5a0c0602e0cb/mzaf_2338862043347409161.plus.aac.p.m4a"><a href="https://music.yandex.ru/search?text=%D0%A1%D0%B5%D0%BA%D1%81%20%D0%BF%D0%BE%20%D0%BF%D0%B8%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%20%D0%BA%D0%BB%D0%BE%D1%83%D0%BA%D0%BE%D0%BC%D0%B0" target="_blank" rel="noopener"><div><b>Секс по-питерски</b><span>КлоуКома</span></div><i aria-hidden="true"><em></em></i></a></li>
+      <li data-mood="Когда не совпали." data-clip="deezer:4427908471"><a href="https://music.yandex.ru/search?text=%D0%A0%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5%20glockperkid" target="_blank" rel="noopener"><div><b>Разные</b><span>glockperkid</span></div><i aria-hidden="true"><em></em></i></a></li>
+      <li data-mood="Когда нечего добавить." data-clip="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/5e/ac/135eacf2-6de6-86ac-e24d-30056391b7f0/mzaf_4758383556021356525.plus.aac.p.m4a"><a href="https://music.yandex.ru/search?text=%D0%92%D0%B0%D0%B6%D0%BD%D1%8B%D0%B5%20%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%20Whole%20Lotta%20Swag" target="_blank" rel="noopener"><div><b>Важные слова</b><span>Whole Lotta Swag</span></div><i aria-hidden="true"><em></em></i></a></li>
+      <li data-mood="Старое, но не стареет." data-clip="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/2b/2d/2c2b2d15-c578-bd2c-51fc-bc9210975da3/mzaf_437589607273484318.plus.aac.p.m4a"><a href="https://music.yandex.ru/search?text=%D0%A2%D0%B04%D1%82%D0%BE%20%D0%91%D1%83%D0%BC%D0%B1%D0%BE%D0%BA%D1%81" target="_blank" rel="noopener"><div><b>Та4то</b><span>Бумбокс</span></div><i aria-hidden="true"><em></em></i></a></li>
+    </ul>
+  </section>
+  <a class="tg" href="https://t.me/MonsikBio" target="_blank" rel="noopener"><span>Telegram-канал</span><b>@MonsikBio</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+<script>
+(() => {
+  const cv = document.getElementById("sky");
+  const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+  if (!gl) { cv.classList.add("plain"); return; }
+  const FS = `precision highp float;
+uniform vec2 mid, tilt; uniform float size, time, sel, wide, wpx, pull;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+float stars(vec3 d) {
+  vec2 q = vec2(atan(d.x, d.z), asin(clamp(d.y, -1., 1.))) * 42.; vec2 c = floor(q); float h = hash(c);
+  if (h < .9) return 0.;
+  vec2 o = vec2(hash(c + 7.1), hash(c + 3.7)) * .7 + .15;
+  return smoothstep(.1, .0, length(fract(q) - o)) * (h - .9) * 8. * (.75 + .25 * sin(time * 1.3 + h * 900.));
+}
+// faint dust of the Milky Way, bent by the hole like the stars
+float dust(vec3 d) {
+  float b = dot(d, vec3(-.42, .88, .22)) - .1; vec2 q = vec2(atan(d.x, d.z), b * 1.6);
+  float n = noise(q * 3. + 5.) * .5 + noise(q * 7.5) * .3 + noise(q * 17.) * .2;
+  return exp(-b * b * 11.) * n * n * .2;
+}
+// grooves of a record: fine rings, a few darker gaps between tracks, one soft highlight that turns
+float disk(vec3 p, vec3 v) {
+  float r = length(p.xz), a = atan(p.z, p.x);
+  float edge = smoothstep(2.7, 3.3, r) * smoothstep(9., 6.2, r);
+  if (edge <= 0.) return 0.;
+  float groove = .72 + .28 * sin(r * 34.) * noise(vec2(r * 5., 2.));
+  float b = (r - 3.1) / 1.02, e = abs(fract(b) - .5);
+  float gap = 1. - .85 * smoothstep(.43, .48, e);
+  float lit = smoothstep(.62, .42, abs(b - .5 - sel));
+  float s = time * .9 / pow(r * .33, 1.5);
+  vec2 w = vec2(cos(a - s), sin(a - s));
+  float cloud = .55 + .75 * noise(w * r * .8 + 11.) * noise(vec2(r * 2.6, 4.) + w * 1.5);
+  float shine = .8 + .5 * pow(abs(cos(a - time * .25)), 10.);
+  float dop = pow(1. / (1. + .42 * dot(normalize(vec3(-p.z, 0., p.x)), normalize(v)) * inversesqrt(r * .33)), 2.6);
+  return edge * groove * gap * cloud * shine * dop * (7. / (r * r * .55) * .8 + lit * (.35 + .12 * r * .5));
+}
+void main() {
+  vec2 uv = (gl_FragCoord.xy - mid) / size;
+  float ro = -.2 + tilt.x * .15; uv = mat2(cos(ro), -sin(ro), sin(ro), cos(ro)) * uv;
+  float el = .15 + tilt.y * .11;
+  vec3 p = vec3(0., 14. * sin(el), -14. * cos(el));
+  vec3 f = normalize(-p), x = vec3(1, 0, 0), u = cross(f, x);
+  vec3 v = normalize(f + 1.42 * (uv.x * x + uv.y * u));
+  vec3 h = cross(p, v); float h2 = dot(h, h), lum = 0., keep = 1., hit = 0., turns = 0., glow = 0.;
+  for (int i = 0; i < 130; i++) {
+    float r2 = dot(p, p), r = sqrt(r2);
+    if (r < 1.02) { hit = 1.; break; }
+    if (r > 15. && dot(p, v) > 0.) break;
+    float dt = clamp(.11 * r, .05, 1.2);
+    v -= 1.5 * h2 * p / (r2 * r2 * r) * dt;
+    vec3 n = p + v * dt;
+    glow += dt * exp(-abs(p.y) * 1.5) / (1. + r2 * r * .12) * smoothstep(1., 2.6, r);
+    if (n.y * p.y < 0. && turns < 2.) {
+      turns += 1.;
+      vec3 c = mix(p, n, p.y / (p.y - n.y)); float d = disk(c, v) * (turns > 1.5 ? smoothstep(2.62, 2.9, sqrt(h2)) : 1.);
+      lum += keep * d; keep *= 1. - clamp(d * .9, 0., .8);
+    }
+    p = n;
+  }
+  if (hit < .5) {
+    // while the hole is held, the sky winds up and streams into it
+    vec3 d = normalize(v); vec2 q = vec2(dot(d, x), dot(d, u)) * (1. + pull * .9);
+    float w = pull * .5 / (.25 + length(q)); q = mat2(cos(w), -sin(w), sin(w), cos(w)) * q;
+    if (pull > .001) d = normalize(f * dot(d, f) + q.x * x + q.y * u);
+    lum += keep * (stars(d) + dust(d)) * smoothstep(3.2, 6.5, sqrt(h2)) * (wide > .5 ? smoothstep(.36, .46, gl_FragCoord.x / wpx) : smoothstep(-.42, -.3, (gl_FragCoord.y - mid.y) / size));
+  }
+  lum += glow * (.05 + .035 * min(pull, 2.));
+  // a shooting star now and then
+  float k = floor(time / 7.), q = fract(time / 7.) * 9.;
+  vec2 a = vec2(hash(vec2(k, 1.)) - .7, .28 + .3 * hash(vec2(k, 2.))), dir = normalize(vec2(1., -.35)), w = (gl_FragCoord.xy - mid) / size - a - dir * q * .9;
+  float along = dot(w, -dir), off = abs(dot(w, vec2(-dir.y, dir.x)));
+  if (q < 1. && hit < .5) lum += keep * step(0., along) * exp(-along * 12.) * smoothstep(.0035, 0., off) * sin(q * 3.1416) * .8;
+  lum = 1. - exp(-lum * 1.7);
+  lum = pow(lum, .85) + (hash(gl_FragCoord.xy + fract(time)) - .5) / 160.;
+  gl_FragColor = vec4(vec3(lum) * vec3(.985, .985, 1.), 1.);
+}`;
+  const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); };
+  const pr = gl.createProgram();
+  mk(gl.VERTEX_SHADER, "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }"); mk(gl.FRAGMENT_SHADER, FS);
+  gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(pr)); cv.classList.add("plain"); return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), u = { mid: U("mid"), tilt: U("tilt"), size: U("size"), time: U("time"), sel: U("sel"), wide: U("wide"), wpx: U("wpx"), pull: U("pull") }, shade = document.getElementById("shade");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let scale = Math.min(devicePixelRatio || 1, 1.5), tx = 0, ty = 0, gx = 0, gy = 0, last = 0, slow = 0, sel = 0, at = 0, held = 0, s = 1, born = 0, clock = 20, pull = 0, holding = false, cx = 0, cy = 0;
+  const rows = [...document.querySelectorAll("#tracks li")];
+  const mood = document.getElementById("mood"); let turn = 0;
+  function tell(t) {
+    clearTimeout(turn);
+    if (mood.textContent === t) { mood.classList.remove("off"); return; }
+    mood.classList.add("off"); turn = setTimeout(() => { mood.textContent = t; mood.classList.remove("off"); }, 220);
+  }
+  function pick(i) { at = i; tell(rows[i].dataset.mood); rows.forEach((li, j) => li.classList.toggle("on", j === i)); if (still.matches) { sel = i; draw(last); } }
+  rows.forEach((li, i) => { for (const e of ["pointerenter", "focusin"]) li.addEventListener(e, () => { held = performance.now(); pick(i); }); });
+
+  function fit() {
+    const w = cv.clientWidth, h = cv.clientHeight, wide = innerWidth >= 800;
+    if (!w || !h) return;
+    s = Math.min(scale, Math.sqrt(1.1e6 / (w * h)));
+    cv.width = Math.round(w * s); cv.height = Math.round(h * s);
+    gl.viewport(0, 0, cv.width, cv.height);
+    draw(last);
+  }
+  function draw(ms) {
+    const wide = innerWidth >= 800, W = cv.width, H = cv.height;
+    const full = Math.min(H * .46, W) * .54, go = wide ? 0 : Math.min(1, Math.max(0, scrollY) / 300), k = go * go * (3 - 2 * go);
+    // on a phone the hole shrinks and rises as the page scrolls, so the lit band is always in view
+    const mx = W * (wide ? .7 : .5), my = wide ? H * .5 : H - full + (full - 92 * s) * k;
+    gl.uniform2f(u.mid, mx, my); cx = mx / s; cy = (H - my) / s;
+    shade.style.opacity = Math.min(1, go * 2);
+    gl.uniform1f(u.wide, wide ? 1 : 0); gl.uniform1f(u.wpx, W);
+    const open = still.matches ? 1 : 1 - Math.pow(1 - Math.min(1, (ms - born) / 2200), 4);
+    gl.uniform1f(u.size, (wide ? Math.min(W * .54, H * 1.2) : Math.min(W * 1.12, H * .8) * (1 - .3 * k)) * (.75 + .25 * open));
+    gl.uniform1f(u.sel, sel);
+    gl.uniform1f(u.time, clock); gl.uniform1f(u.pull, pull); gl.uniform2f(u.tilt, gx, gy);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function loop(ms) {
+    requestAnimationFrame(loop);
+    if (!born) born = ms;
+    if (still.matches || ms - last < 30) return;
+    // a weak phone gets a softer picture instead of a jerky one
+    if (last && ms - last < 500) { slow = ms - last > 55 ? slow + 1 : Math.max(0, slow - 1); if (slow > 20 && scale > .6) { scale *= .8; slow = 0; last = ms; fit(); return; } }
+    if (document.querySelector("#tracks .play")) held = ms;
+    if (ms - held > 4500) { held = ms; pick((at + 1) % rows.length); }
+    sel += (at - sel) * .07;
+    const dt = Math.min(.1, (ms - last) / 1000);
+    clock = (clock + dt * (1 + Math.min(pull, 2) * 2.5)) % 3600;
+    if (holding) pull = Math.min(3, pull + dt * .9); else if (pull) { pull *= Math.exp(-dt * 4.5); if (pull < .003) pull = 0; }
+    suck();
+    last = ms; gx += (tx - gx) * .06; gy += (ty - gy) * .06; draw(ms);
+  }
+  // hold anywhere outside a link: the name falls into the hole; let go: it flies back out
+  const letters = [...document.querySelectorAll("h1 span")];
+  let home = [], wait = 0;
+  function suck() {
+    if (!home.length) return;
+    letters.forEach((el, i) => {
+      const t = Math.max(0, Math.min(1, pull * 1.1 - (cx > innerWidth * .6 ? 5 - i : i) * .09)), k = t * t * t, a = k * (cx > innerWidth * .6 ? .9 : 2.6), [x, y] = home[i];
+      const dx = (x - cx) * (1 - k), dy = (y - scrollY - cy) * (1 - k);
+      const nx = cx + dx * Math.cos(a) - dy * Math.sin(a), ny = cy + dx * Math.sin(a) + dy * Math.cos(a);
+      el.style.transform = pull ? `translate(${nx - x}px, ${ny - y + scrollY}px) rotate(${a}rad) scale(${1 - k})` : "";
+    });
+    if (!pull) home = [];
+  }
+  function release() { clearTimeout(wait); holding = false; }
+  addEventListener("pointerdown", e => {
+    if (still.matches || e.button || e.target.closest("a")) return;
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      if (!home.length) home = letters.map(el => { const b = el.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 + scrollY]; });
+      holding = true;
+    }, 160);
+  });
+  for (const e of ["pointerup", "pointercancel", "blur"]) addEventListener(e, release);
+  addEventListener("contextmenu", e => { if (holding) e.preventDefault(); });
+  // NO RISK = NO FERRARI: five quick taps. The page goes dark, a car shows itself by its lights and by the glow of the hole behind it, then leaves as light.
+  const car = document.getElementById("car"), motto = document.querySelector(".motto");
+  let taps = 0, tapped = 0, driving = false;
+  motto.addEventListener("click", () => {
+    if (driving || still.matches) return;
+    const t = performance.now(); taps = t - tapped < 900 ? taps + 1 : 1; tapped = t;
+    motto.animate([{ transform: `translateX(${taps * 1.5}px)` }, { transform: `translateX(${-taps * 1.5}px)` }, { transform: "none" }], 140);
+    if (taps >= 5) { taps = 0; drive(); }
+  });
+  // right half of the front view; the ground is y = 0, the car is 204 wide and 116 high (drawn at .84 of that height)
+  const P = d => new Path2D(d), BODY = P("M0-116C18-116 34-115 43-110C51-104 58-91 65-79C73-79 86-78 93-70C100-62 102-50 102-38L101-6Q101 0 96 0H80Q76 0 76-5V-10H0Z");
+  const RIM = P("M0-116C18-116 34-115 43-110C51-104 58-91 65-79C73-79 86-78 93-70C100-62 102-50 102-38L101-16");
+  const MIRROR = P("M66-82C71-85 75-87 79-88C82-93 87-94 93-94C98-94 98-90 95-88C90-86 84-85 79-86");
+  const LINES = [P("M0-109C18-109 31-108 38-104C45-98 51-88 56-78C38-73 18-71 0-71"), P("M56-78C51-66 41-52 26-42"), P("M0-40C16-40 28-41 38-44C46-46 50-48 54-51"), P("M65-79C72-74 82-69 95-67"), P("M42-35C58-34 76-37 92-42C91-31 88-23 84-19H50C46-24 43-29 42-35Z"), P("M0-30H31C31-25 29-21 26-18H0"), P("M0-11C30-11 56-12 78-12C88-12 96-14 101-18")];
+  const LAMP = P("M54-50C66-51 80-56 96-65C95-59 93-55 89-52C78-49 66-47 54-50Z"), BLADE = P("M54-50C66-51 80-56 96-65M60-49.5L66-44");
+  const clamp = v => Math.max(0, Math.min(1, v)), ease = (a, b, t) => { const q = clamp((t - a) / (b - a)); return q * q * (3 - 2 * q); };
+  function drive() {
+    driving = true; document.body.classList.add("show");
+    const W = innerWidth, H = innerHeight, wide = W >= 800, d = Math.min(2, devicePixelRatio || 1), g = car.getContext("2d");
+    const k = (wide ? Math.min(W * .36, H * .6) : W * .8) / 204, X = cx, Y = wide ? Math.min(H - 70, cy + H * .4) : Math.min(H * .78, cy + 116 * k + 130);
+    car.width = W * d; car.height = H * d;
+    const tmp = document.createElement("canvas"), tw = 260 * k, th = 150 * k; tmp.width = tw * d; tmp.height = th * d; const q = tmp.getContext("2d");
+    const both = (c, f) => { for (const m of [1, -1]) { c.save(); c.scale(m, 1); f(); c.restore(); } };
+    const glow = (x, y, rx, ry, a) => {
+      if (a <= .002) return;
+      g.save(); g.translate(x, y); g.scale(rx, ry); const r = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      r.addColorStop(0, `rgba(255,255,255,${a})`); r.addColorStop(.12, `rgba(244,246,255,${a * .5})`); r.addColorStop(.4, `rgba(225,230,255,${a * .12})`); r.addColorStop(1, "rgba(225,230,255,0)");
+      g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore();
+    };
+    // the metal: edge lines that exist only where light falls on them
+    function metal(t) {
+      q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = "source-over"; q.clearRect(0, 0, tmp.width, tmp.height);
+      q.setTransform(d * k, 0, 0, d * k * .84, tmp.width / 2, 130 * k * d); q.lineCap = q.lineJoin = "round"; q.strokeStyle = "#fff"; q.shadowColor = "rgba(230,235,255,.9)";
+      both(q, () => {
+        q.shadowBlur = 7 * k * d; q.lineWidth = 1.1; q.globalAlpha = 1; q.stroke(RIM); q.shadowBlur = 0; q.lineWidth = .7; q.stroke(MIRROR);
+        q.lineWidth = .55; LINES.forEach((l, i) => { q.globalAlpha = [.5, .45, .6, .5, .4, .35, .55][i]; q.stroke(l); });
+      });
+      q.globalAlpha = 1; q.globalCompositeOperation = "destination-in";
+      const c = -170 + 340 * ease(.9, 2.5, t), rest = .2 * ease(1.1, 2.4, t), r = q.createLinearGradient(c - 75, -20, c + 75, 20);
+      r.addColorStop(0, `rgba(0,0,0,${rest})`); r.addColorStop(.5, "#000"); r.addColorStop(1, `rgba(0,0,0,${rest * .6})`);
+      q.fillStyle = r; q.fillRect(-130, -130, 260, 150);
+      // falls off towards the ground
+      const v = q.createLinearGradient(0, -116, 0, 0); v.addColorStop(0, "#000"); v.addColorStop(.6, "rgba(0,0,0,.75)"); v.addColorStop(1, "rgba(0,0,0,.2)"); q.fillStyle = v; q.fillRect(-130, -130, 260, 150);
+    }
+    const D = Math.atan2(Y - 46 * k - cy, X - cx), R0 = Math.hypot(X - cx, Y - 46 * k - cy), sq = wide ? 1 : .72;
+    const path = (u, side) => { // where a headlight is on its way into the hole
+      const e = clamp(u), f = e * e * (2 - e), a = D - f * 8.5, r = R0 * Math.pow(1 - e, 1.15), o = side * 74 * k * Math.pow(1 - clamp(e * 2.2), 2);
+      return [cx + r * Math.cos(a) * sq + o, cy + r * Math.sin(a)];
+    };
+    const t0 = performance.now(); let hit = false;
+    function step(now) {
+      const t = Math.max(0, now - t0) / 1000; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+      const gone = ease(2.95, 3.2, t), blink = t < .55 ? 0 : t < .63 ? .8 : t < .74 ? .1 : 1, power = .3 * ease(.74, 1.6, t) + .7 * ease(2.45, 2.95, t), lights = blink * (1 - gone);
+      if (gone < 1) {
+        const stay = 1 - gone, shake = ease(2.4, 2.9, t) * Math.sin(t * 95) * .5;
+        g.save(); g.translate(X, Y + shake); g.globalAlpha = ease(.1, .6, t) * stay; g.scale(k, k * .84); g.fillStyle = "#010102";
+        both(g, () => { g.fill(BODY); g.fill(MIRROR); }); g.restore();
+        metal(t); g.globalAlpha = stay; g.drawImage(tmp, X - tw / 2, Y - 130 * k + shake, tw, th);
+        // wet floor
+        g.save(); g.globalAlpha = stay * .16; g.translate(X, Y + 2); g.scale(1, -.55); g.drawImage(tmp, -tw / 2, -130 * k, tw, th); g.restore();
+        g.globalCompositeOperation = "lighter"; g.globalAlpha = 1;
+        g.save(); g.translate(X, Y + shake); g.scale(k, k * .84); g.lineCap = "round";
+        both(g, () => {
+          g.globalAlpha = lights * (.1 + power * .5); g.fillStyle = "#fff"; g.fill(LAMP);
+          g.globalAlpha = lights; g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.shadowColor = "#fff"; g.shadowBlur = 9 * k * d; g.stroke(BLADE);
+        }); g.restore();
+        for (const m of [-1, 1]) {
+          const lx = X + m * 77 * k, ly = Y - 46 * k + shake;
+          glow(lx, ly, (34 + 70 * power) * k, (26 + 50 * power) * k, lights * (.35 + .55 * power));
+          glow(lx, ly, (90 + 190 * power) * k, (1.6 + 3 * power) * k, lights * (.3 + .6 * power));
+          glow(lx, Y + 9 * k, (44 + 50 * power) * k, (5 + 5 * power) * k, lights * (.1 + .25 * power));
+        }
+      }
+      if (t > 2.9) {
+        const u = (t - 2.9) / 1.75; g.globalCompositeOperation = "lighter"; g.lineCap = "butt"; g.strokeStyle = "#fff";
+        for (const m of [-1, 1]) {
+          let p = path(u, m); const n = 46, fade = 1 - ease(.9, 1.12, u);
+          for (let i = 1; i <= n; i++) {
+            const v = u - i * .0062; if (v < 0) break;
+            const c = path(v, m), a = Math.pow(1 - i / n, 1.7) * fade;
+            g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(c[0], c[1]);
+            g.globalAlpha = a * .1; g.lineWidth = 9 * k * (1 - clamp(u) * .7); g.stroke(); g.globalAlpha = a * .85; g.lineWidth = Math.max(.5, 1.7 * k * (1 - clamp(u) * .75)); g.stroke(); p = c;
+          }
+          g.globalAlpha = 1; const h = path(u, m), z = (1 - clamp(u) * .8) * k; glow(h[0], h[1], 46 * z, 46 * z, fade * .9); glow(h[0], h[1], 150 * z, 2.4 * z, fade * .7);
+        }
+        if (u > .93 && !hit) { hit = true; pull = Math.max(pull, 1); car.style.display = "block"; document.body.classList.remove("show"); }
+      }
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+      if (t < 5) requestAnimationFrame(step);
+      else { car.style.display = ""; car.width = car.height = 0; document.body.classList.remove("show"); driving = false; }
+    }
+    requestAnimationFrame(step);
+  }
+  // a mouse tilts the hole by position, a phone by how it is turned in the hand
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; });
+  let rest = null;
+  const lim = v => Math.max(-1, Math.min(1, v));
+  addEventListener("deviceorientation", e => {
+    if (e.beta === null || e.gamma === null) return;
+    if (!rest || Math.abs(e.beta - rest[0]) > 70 || Math.abs(e.gamma - rest[1]) > 70) rest = [e.beta, e.gamma];
+    tx = lim((e.gamma - rest[1]) / 25); ty = lim((e.beta - rest[0]) / 25);
+    rest[0] += (e.beta - rest[0]) * .004; rest[1] += (e.gamma - rest[1]) * .004; // gets used to a new pose
+  });
+  addEventListener("resize", fit);
+  addEventListener("scroll", () => { if (still.matches) draw(last); }, { passive: true });
+  cv.addEventListener("webglcontextlost", () => cv.classList.add("plain"));
+  pick(0); fit(); requestAnimationFrame(loop);
+})();
+</script>
+<script>
+// 30-second official previews (Apple, Deezer). Mouse: hover. Touch: first tap plays, second opens the full track.
+(() => {
+  if (window !== top) return; // a framed page may not load outside audio
+  const rows = [...document.querySelectorAll("#tracks li")], hint = document.getElementById("hint"), au = new Audio(), VOL = .6;
+  const touch = matchMedia("(hover: none)").matches, say = t => { if (hint.textContent !== t) hint.textContent = t; };
+  const idle = touch ? "Нажми и слушай" : "Наведи и слушай";
+  let now = null, over = null, wait = 0, fade = 0, n = 0;
+  au.preload = "none"; say(idle);
+  function ramp(to, then) {
+    clearInterval(fade);
+    fade = setInterval(() => {
+      const d = to - au.volume;
+      if (Math.abs(d) < .05) { au.volume = to; clearInterval(fade); if (then) then(); } else au.volume += Math.sign(d) * .05;
+    }, 25);
+  }
+  // Deezer addresses expire, so a fresh one is asked for each time
+  const deezer = id => new Promise((ok, no) => {
+    const cb = "dz" + ++n, el = document.createElement("script"), t = setTimeout(() => no(Error("timeout")), 8000);
+    const end = () => { clearTimeout(t); el.remove(); };
+    window[cb] = d => { end(); d.preview ? ok(d.preview) : no(Error("no preview")); };
+    el.onerror = () => { end(); no(Error("network")); };
+    el.src = `https://api.deezer.com/track/${id}?output=jsonp&callback=${cb}`; document.head.append(el);
+  });
+  function stop() {
+    if (!now) return;
+    now.classList.remove("play"); now.style.removeProperty("--p"); now = null;
+    ramp(0, () => au.pause()); say(idle);
+  }
+  async function play(li) {
+    if (now === li) return;
+    stop(); now = li; li.classList.add("play");
+    try {
+      const c = li.dataset.clip, src = c.startsWith("deezer:") ? await deezer(c.slice(7)) : c;
+      if (now !== li) return;
+      clearInterval(fade); au.volume = 0; au.src = src;
+      await au.play();
+      if (now !== li) return;
+      ramp(VOL); say(touch ? "Ещё раз — весь трек" : "Клик — весь трек");
+    } catch (e) {
+      if (now !== li) return; // replaced by another track meanwhile
+      stop(); say(e.name === "NotAllowedError" ? "Кликни по фону для звука" : "Не загрузилось");
+    }
+  }
+  au.ontimeupdate = () => { if (now && au.duration) now.style.setProperty("--p", au.currentTime / au.duration * 100 + "%"); };
+  au.onended = stop;
+  rows.forEach(li => {
+    li.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; over = li; clearTimeout(wait); wait = setTimeout(play, 180, li); });
+    li.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; over = null; clearTimeout(wait); stop(); });
+    let kind = "";
+    li.addEventListener("pointerdown", e => { kind = e.pointerType; });
+    li.addEventListener("click", e => { if (kind === "touch" && now !== li) { e.preventDefault(); play(li); } else stop(); kind = ""; });
+  });
+  // touching anything else stops the clip; a click on the page is what lets the browser play sound
+  addEventListener("click", e => { if (over && !now) play(over); else if (!over && !e.target.closest("#tracks")) stop(); if (!now) say(idle); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+})();
+</script>
+</body>
+</html>
