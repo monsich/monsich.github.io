@@ -352,7 +352,9 @@ const ERR = [[/unauthorized/i, 'Токен неверный'], [/chat not found/
 const human = e => { const m = String(e && e.message || e); const hit = ERR.find(([r]) => r.test(m)); return hit ? hit[1] : m; };
 async function tg(method, data, tok = TG.tok) {
   const fd = new FormData(); for (const [k, v] of Object.entries(data || {})) Array.isArray(v) ? fd.append(k, v[0], v[1]) : fd.append(k, v);
-  const r = await fetch(`https://api.telegram.org/bot${tok}/${method}`, {method: 'POST', body: fd});
+  // пустой multipart Telegram отбивает ошибкой 400, поэтому запрос без полей идёт как GET
+  const empty = !Object.keys(data || {}).length;
+  const r = await fetch(`https://api.telegram.org/bot${tok}/${method}`, empty ? {} : {method: 'POST', body: fd});
   const j = await r.json().catch(() => ({ok: false, description: 'blocked ' + r.status}));
   if (!j.ok) throw new Error(j.description || 'ошибка ' + r.status); return j.result;
 }
