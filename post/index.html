@@ -348,12 +348,12 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('c
 const TG = {tok: localStorage.getItem('monsik-tg-tok') || '', chan: localStorage.getItem('monsik-tg-chan') || '', title: localStorage.getItem('monsik-tg-title') || ''};
 const normChan = s => { s = s.trim().replace(/^https?:\/\//, '').replace(/^t\.me\//, ''); if (!s) return ''; return /^-?\d+$/.test(s) || s.startsWith('@') ? s : '@' + s; };
 const ERR = [[/unauthorized/i, 'Токен неверный'], [/chat not found/i, 'Канал не найден — проверь @имя'], [/not enough rights|need administrator|not a member|have no rights/i, 'Бот не админ канала или нет права публиковать'],
-             [/too many requests/i, 'Слишком часто, подожди минуту'], [/caption is too long/i, 'Текст слишком длинный'], [/failed to fetch|networkerror|load failed/i, 'Нет связи с Telegram']];
+             [/too many requests/i, 'Слишком часто, подожди минуту'], [/caption is too long/i, 'Текст слишком длинный'], [/failed to fetch|networkerror|load failed|^blocked/i, 'Telegram не отвечает: открой генератор в обычном Chrome или проверь VPN']];
 const human = e => { const m = String(e && e.message || e); const hit = ERR.find(([r]) => r.test(m)); return hit ? hit[1] : m; };
 async function tg(method, data, tok = TG.tok) {
   const fd = new FormData(); for (const [k, v] of Object.entries(data || {})) Array.isArray(v) ? fd.append(k, v[0], v[1]) : fd.append(k, v);
   const r = await fetch(`https://api.telegram.org/bot${tok}/${method}`, {method: 'POST', body: fd});
-  const j = await r.json().catch(() => ({ok: false, description: 'ошибка ' + r.status}));
+  const j = await r.json().catch(() => ({ok: false, description: 'blocked ' + r.status}));
   if (!j.ok) throw new Error(j.description || 'ошибка ' + r.status); return j.result;
 }
 function tgState() {
@@ -362,7 +362,7 @@ function tgState() {
 }
 $('tok').addEventListener('focus', () => { if ($('tok').value.startsWith('•')) $('tok').value = ''; });
 $('chk').onclick = async () => {
-  const typed = $('tok').value.trim(), tok = typed && !typed.startsWith('•') ? typed : TG.tok, chan = normChan($('chan').value);
+  const typed = $('tok').value.replace(/\s+/g, '').replace(/^bot(?=\d)/i, ''), tok = typed && !typed.startsWith('•') ? typed : TG.tok, chan = normChan($('chan').value);
   if (!tok || !chan) return toast('Нужны и токен, и канал');
   $('chk').disabled = true; $('chk').textContent = 'ПРОВЕРЯЮ…';
   try {
