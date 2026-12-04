@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>MONSIK — генератор постов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&display=block">
+<style>
+*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--fg:#f6f6f8;--dim:#8d8d96;--line:rgba(246,246,248,.16);--card:#0b0b0d}
+html,body{background:#000;color:var(--fg);font-family:Unbounded,system-ui,sans-serif}
+body{min-height:100vh;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.pv{position:sticky;top:20px}}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:2px}
+header b{font-size:22px;letter-spacing:-.03em}
+header span{font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.pv{display:flex;flex-direction:column;gap:12px}
+.stage{background:#070708;border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;justify-content:center}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.story canvas{width:auto;max-width:100%;max-height:68vh}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns.one{grid-template-columns:1fr}
+button,.chip,label.file{font:inherit;color:inherit;cursor:pointer}
+.big{border:0;border-radius:14px;padding:17px 10px;font-weight:700;font-size:14px;letter-spacing:.06em;background:var(--fg);color:#000}
+.big.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--fg)}
+.big:active{transform:scale(.98)}
+form{display:flex;flex-direction:column;gap:18px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f>span{font-size:10px;font-weight:500;letter-spacing:.16em;color:var(--dim)}
+input[type=text],input[type=password],textarea{width:100%;font:400 16px/1.35 Unbounded,system-ui;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;resize:none}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:rgba(246,246,248,.55)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:12px 6px;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--dim)}
+.seg button.on{background:var(--fg);color:#000;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:100px;padding:8px 12px;font-size:11px;font-weight:500;letter-spacing:.12em}
+.chip:active,.chip.on{background:var(--fg);color:#000}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.glyphs{display:flex;gap:6px;flex-wrap:wrap}
+.glyphs .chip{min-width:44px;font-size:15px;letter-spacing:0;font-weight:700}
+label.file{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(246,246,248,.3);border-radius:12px;padding:15px;font-size:12px;letter-spacing:.06em;color:var(--dim);text-align:center}
+label.file.has{border-style:solid;color:var(--fg)}
+label.file input{display:none}
+.hide{display:none!important}
+.note{font-size:10px;line-height:1.6;letter-spacing:.04em;color:#5d5d66}
+.big.sm{padding:14px 8px;font-size:11px}
+.big.tgb{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.big:disabled{opacity:.45}
+details.tg{border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.tg summary{list-style:none;cursor:pointer;padding:16px 0;font-size:11px;font-weight:500;letter-spacing:.16em;color:var(--dim);display:flex;justify-content:space-between}
+details.tg summary::-webkit-details-marker{display:none}
+details.tg summary i{font-style:normal;letter-spacing:.04em;color:#5d5d66}
+details.tg summary i.ok{color:var(--fg)}
+details.tg[open]{padding-bottom:16px}details.tg[open]>*:not(summary){margin-bottom:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal .box{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#0b0b0d;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.modal .mt{font-size:11px;letter-spacing:.14em;color:var(--dim)}.modal .mt b{color:var(--fg)}
+.modal img{width:100%;max-height:40vh;object-fit:contain;border-radius:8px;background:#000}
+.modal p{font:400 13px/1.5 system-ui,sans-serif;white-space:pre-wrap;color:#d6d6dc;max-height:28vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--fg);color:#000;font-size:12px;font-weight:500;padding:12px 18px;border-radius:100px;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pv" id="pv">
+    <header><b>MONSIK</b><span>ГЕНЕРАТОР ПОСТОВ</span></header>
+    <div class="stage" id="stage"><canvas id="c" aria-label="Превью картинки"></canvas></div>
+    <div class="btns" id="btns">
+      <button class="big" id="dl" type="button">СКАЧАТЬ</button>
+      <button class="big ghost" id="sh" type="button">ПОДЕЛИТЬСЯ</button>
+    </div>
+    <button class="big tgb" id="pub" type="button">ОПУБЛИКОВАТЬ В КАНАЛ</button>
+  </div>
+
+  <form id="form" autocomplete="off" onsubmit="return false">
+    <div class="f"><span>ФОРМАТ</span>
+      <div class="seg" data-k="fmt"><button type="button" data-v="post">ПОСТ 16:9</button><button type="button" data-v="story">СТОРИС 9:16</button></div>
+    </div>
+    <div class="f"><span>ТИП</span>
+      <div class="seg" data-k="kind"><button type="button" data-v="text">ЗАГОЛОВОК</button><button type="button" data-v="stat">ЦИФРА + СКРИН</button></div>
+    </div>
+
+    <div class="f"><span>ТЕГ</span>
+      <input type="text" id="tag" maxlength="24">
+      <div class="chips" id="tags"></div>
+    </div>
+
+    <div class="f k-text"><span>ЗАГОЛОВОК</span><textarea id="title" rows="2" maxlength="60"></textarea></div>
+    <div class="row k-stat">
+      <div class="f"><span>ЦИФРА</span><input type="text" id="num" maxlength="12"></div>
+      <div class="f"><span>ЧТО ЗА ЦИФРА</span><input type="text" id="label" maxlength="40"></div>
+    </div>
+    <div class="f"><span>ПОДПИСЬ <i style="font-style:normal;opacity:.6">(можно пусто)</i></span><textarea id="sub" rows="2" maxlength="90"></textarea></div>
+
+    <div class="f k-text"><span>КАРТИНКА</span>
+      <div class="seg" data-k="bg"><button type="button" data-v="hole">ДЫРА</button><button type="button" data-v="coin">МОНЕТА</button><button type="button" data-v="glyph">ЗНАК</button><button type="button" data-v="photo">ФОТО</button></div>
+      <div class="glyphs b-glyph" id="glyphs"></div>
+      <label class="file b-photo" id="photoL"><input type="file" accept="image/*" id="photo"><span>ВЫБРАТЬ ФОТО ИЛИ КАДР</span></label>
+    </div>
+    <div class="f k-stat"><span>СКРИН АНАЛИТИКИ</span>
+      <label class="file" id="shotL"><input type="file" accept="image/*" id="shot"><span>ВЫБРАТЬ СКРИН</span></label>
+      <p class="note">Без скрина будет график-заглушка. Скрин никуда не загружается, всё остаётся в телефоне.</p>
+    </div>
+
+    <div class="f"><span>ТЕКСТ ПОСТА</span>
+      <textarea id="cap" rows="8" maxlength="4000" placeholder="Нажми «Придумать текст» или напиши свой"></textarea>
+      <div class="row"><button class="big ghost sm" id="gen" type="button">ПРИДУМАТЬ ТЕКСТ</button><button class="big ghost sm" id="copy" type="button">СКОПИРОВАТЬ</button></div>
+      <p class="note">Текст собирается из заготовок под тег. Не нравится — жми ещё раз. [В скобках] — замени на своё.</p>
+    </div>
+
+    <details class="tg" id="tgset"><summary>ТЕЛЕГРАМ <i id="tgst">не подключён</i></summary>
+      <div class="f"><span>ТОКЕН БОТА</span><input type="password" id="tok" placeholder="из @BotFather" autocomplete="off" spellcheck="false"></div>
+      <div class="f"><span>КАНАЛ</span><input type="text" id="chan" placeholder="@мой_канал" autocomplete="off" spellcheck="false"></div>
+      <button class="big sm" id="chk" type="button">ПРОВЕРИТЬ И СОХРАНИТЬ</button>
+      <p class="note">1. В @BotFather: /newbot → получишь токен.<br>2. В канале: Управление → Администраторы → добавь бота с правом публиковать.<br>3. Вставь токен и @канала сюда.<br>Токен хранится только в этом браузере на этом телефоне и уходит только в Telegram. Никому его не показывай.</p>
+      <button class="big ghost sm hide" id="forget" type="button">ЗАБЫТЬ ТОКЕН</button>
+    </details>
+  </form>
+</div>
+<div class="modal hide" id="modal"><div class="box">
+  <span class="mt">ОТПРАВИТЬ В <b id="mto"></b>?</span>
+  <img id="mimg" alt="">
+  <p id="mcap"></p>
+  <div class="row"><button class="big ghost" id="mno" type="button">ОТМЕНА</button><button class="big" id="myes" type="button">ОТПРАВИТЬ</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const C = $('c'), X = C.getContext('2d');
+const FG = '#f6f6f8', DIM = '#a9a9b2';
+const TAGS = ['ДЕНЬ', 'ЦИФРЫ', 'ИТОГИ', 'ЭКСПЕРИМЕНТ', 'ПРОВАЛ', 'ЗАЛЕТЕЛО', 'ВОПРОС', 'ВАЖНО', 'АНОНС', 'НОВОЕ ВИДЕО'];
+const GLYPHS = ['!', '?', '$', '7', '%', '+', '1', '0'];
+
+// --- состояние, запоминается в телефоне ---
+const DEF = {fmt: 'post', kind: 'text', tag: 'ДЕНЬ 1', title: 'Начинаю путь на зарубежном ютубе', sub: 'Без курсов и сказок. Только цифры.',
+             num: '+1 240', label: 'просмотров за неделю', bg: 'hole', glyph: '!'};
+let S = Object.assign({}, DEF);
+try { Object.assign(S, JSON.parse(localStorage.getItem('monsik-post') || '{}')); } catch (e) {}
+// #raw&fmt=story&kind=stat — только картинка в натуральную величину (для проверки)
+const RAW = new URLSearchParams(location.hash.slice(1)); if (RAW.has('raw')) { for (const [k, v] of RAW) if (k in DEF) S[k] = v;
+  document.head.insertAdjacentHTML('beforeend', '<style>body{padding:0}.wrap{display:block;max-width:none}.wrap>*:not(.pv),.pv>*:not(.stage){display:none!important}.stage{border:0;padding:0;border-radius:0}canvas,.story canvas{width:auto!important;max-height:none!important;border-radius:0}</style>'); }
+let PHOTO = null, SHOT = null, HOLE, COIN, GRAIN;
+const save = () => { try { const {fmt, kind, tag, title, sub, num, label, bg, glyph} = S;
+  localStorage.setItem('monsik-post', JSON.stringify({fmt, kind, tag, title, sub, num, label, bg: bg === 'photo' ? 'hole' : bg, glyph, cap: $('cap').value})); } catch (e) {} };
+
+// --- рисование ---
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const setF = (w, s, ls = 0) => { X.font = `${w} ${s}px Unbounded`; if ('letterSpacing' in X) X.letterSpacing = (ls * s) + 'px'; };
+const metr = () => { const m = X.measureText('НМЁ'); return [m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent]; };
+const width = t => X.measureText(t).width;
+// короткие слова (в, на, не) приклеены к следующему, как в make.py
+function glue(t) { const w = t.trim().split(/\s+/).filter(Boolean), out = []; let carry = '';
+  for (const x of w) { if (x.length <= 2) { carry += x + ' '; continue; } out.push(carry + x); carry = ''; }
+  if (carry) out.push(carry.trim()); return out; }
+function wrap(t, maxW) { const u = glue(t), lines = []; let cur = '';
+  for (const x of u) { const tryL = cur ? cur + ' ' + x : x; if (!cur || width(tryL) <= maxW) cur = tryL; else { lines.push(cur); cur = x; } }
+  if (cur) lines.push(cur); return lines; }
+const longest = t => Math.max(1, ...glue(t).map(s => s.length));
+
+function rrect(x, y, w, h, r) { X.beginPath(); X.roundRect ? X.roundRect(x, y, w, h, r) : (X.moveTo(x + r, y), X.arcTo(x + w, y, x + w, y + h, r), X.arcTo(x + w, y + h, x, y + h, r), X.arcTo(x, y + h, x, y, r), X.arcTo(x, y, x + w, y, r), X.closePath()); }
+function glow(cx, cy, rx, ry, a) { X.save(); X.translate(cx, cy); X.scale(1, ry / rx); const g = X.createRadialGradient(0, 0, 0, 0, 0, rx);
+  g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); X.fillStyle = g; X.fillRect(-rx, -rx, 2 * rx, 2 * rx); X.restore(); }
+
+function art(bg, [x, y, w, h]) {
+  if (bg === 'hole') { const s = Math.max(w, h) * 1.25; X.drawImage(HOLE, x + (w - s) / 2, y + (h - s) / 2, s, s); return; }
+  if (bg === 'coin') { const s = Math.min(w, h) * .86, cx = x + w / 2, cy = y + h / 2; glow(cx, cy, s, s, .09);
+    X.save(); X.translate(cx, cy); X.rotate(-8 * Math.PI / 180); X.drawImage(COIN, -s / 2, -s / 2, s, s); X.restore(); return; }
+  if (bg === 'photo' && PHOTO) { const r = Math.max(w / PHOTO.width, h / PHOTO.height), dw = PHOTO.width * r, dh = PHOTO.height * r;
+    X.save(); X.beginPath(); X.rect(x, y, w, h); X.clip(); X.drawImage(PHOTO, x + (w - dw) * .5, y + (h - dh) * .35, dw, dh); X.restore(); return; }
+  // знак: огромный контур
+  glow(x + w / 2, y + h / 2, w / 2, h / 2, .07);
+  const f = h * 1.12, g = (S.glyph || '!').slice(0, 2); setF(700, f, -.05); const [A, D] = metr();
+  X.save(); X.textBaseline = 'alphabetic'; X.textAlign = 'left'; X.lineWidth = 2; X.strokeStyle = 'rgba(246,246,248,.32)';
+  X.strokeText(g, x + (w - width(g)) / 2 + .025 * f, y + (h - A - D) / 2 + A); X.restore();
+}
+
+function grain(W, H) { X.save(); X.globalAlpha = .06; X.globalCompositeOperation = 'overlay'; X.fillStyle = X.createPattern(GRAIN, 'repeat'); X.fillRect(0, 0, W, H); X.restore(); }
+
+// блок текста: возвращает высоту и функцию отрисовки сверху вниз
+function textBlock(p, width0) {
+  const items = [];
+  if (S.tag.trim()) { const t = S.tag.trim().toUpperCase(); setF(500, p.tg, .16); const [A, D] = metr(), tw = width(t);
+    const ph = A + D + 1.11 * p.tg + 2 * p.bw, pw = tw + 1.9 * p.tg + 2 * p.bw;
+    items.push({m: 0, h: ph, d: y => { setF(500, p.tg, .16); X.lineWidth = p.bw; X.strokeStyle = FG; rrect(p.x + p.bw / 2, y + p.bw / 2, pw - p.bw, ph - p.bw, ph / 2); X.stroke();
+      X.fillStyle = FG; X.fillText(t, p.x + p.bw + .95 * p.tg, y + p.bw + .58 * p.tg + A); }}); }
+  if (S.kind === 'stat') {
+    const n = S.num.trim() || '0'; const nf = Math.min(p.nmax, p.nfit / (n.length * .74)); setF(700, nf, -.05); const [A, D] = metr(), lh = .9 * nf;
+    items.push({m: items.length ? p.mn : 0, h: lh, d: y => { setF(700, nf, -.05); X.fillStyle = FG; X.fillText(n, p.x, y + (lh - A - D) / 2 + A); }});
+    if (S.label.trim()) { setF(500, p.lf, .02); const [A2, D2] = metr(), ls = wrap(S.label, width0);
+      items.push({m: p.ml, h: ls.length * (A2 + D2), d: y => { setF(500, p.lf, .02); X.fillStyle = FG; ls.forEach((l, i) => X.fillText(l, p.x, y + i * (A2 + D2) + A2)); }}); }
+  } else if (S.title.trim()) {
+    const T = S.title.trim(); let fs = p.fsBy(T.length); fs = Math.min(fs, Math.floor(width0 / (longest(T) * .78)));
+    setF(700, fs, -.04); const [A, D] = metr(), lh = 1.02 * fs, ls = wrap(T, width0);
+    items.push({m: items.length ? p.m : 0, h: ls.length * lh, d: y => { setF(700, fs, -.04); X.fillStyle = FG; ls.forEach((l, i) => X.fillText(l, p.x, y + i * lh + (lh - A - D) / 2 + A)); }});
+  }
+  if (S.sub.trim()) { setF(400, p.ss, -.01); const [A, D] = metr(), lh = 1.35 * p.ss, ls = wrap(S.sub, width0);
+    items.push({m: items.length ? p.m2 : 0, h: ls.length * lh, d: y => { setF(400, p.ss, -.01); X.fillStyle = DIM; ls.forEach((l, i) => X.fillText(l, p.x, y + i * lh + (lh - A - D) / 2 + A)); }}); }
+  const H = items.reduce((s, it) => s + it.m + it.h, 0);
+  return {H, draw: top => { let y = top; X.textBaseline = 'alphabetic'; X.textAlign = 'left'; for (const it of items) { y += it.m; it.d(y); y += it.h; } }};
+}
+
+function footer(W, H, side, bottom, fb, fo) {
+  setF(700, fb, .02); const [A1, D1] = metr(); setF(500, fo, .14); const [A2, D2] = metr();
+  const fh = Math.max(A1 + D1, A2 + D2), top = H - bottom - fh;
+  for (const pass of [[14, 1], [4, 1], [0, 0]]) { X.save(); X.shadowColor = '#000'; X.shadowBlur = pass[0];
+    if (!pass[1]) X.shadowColor = 'transparent';
+    setF(700, fb, .02); X.fillStyle = FG; X.textAlign = 'left'; X.fillText('MONSIK', side, top + A1);
+    setF(500, fo, .14); X.fillStyle = DIM; X.textAlign = 'right'; X.fillText('NO RISK = NO FERRARI', W - side + .14 * fo * 0, top + A2); X.restore(); }
+}
+
+function frame(img, [x, y, w, h]) {
+  const r = Math.floor(w / 26);
+  X.save(); X.translate(x + w / 2, y + h / 2); X.rotate(-2 * Math.PI / 180); X.translate(-w / 2, -h / 2);
+  X.save(); X.shadowColor = '#000'; X.shadowBlur = 90; X.shadowOffsetY = 30; X.fillStyle = '#0c0c0e'; rrect(0, 0, w, h, r); X.fill(); X.restore();
+  X.save(); X.shadowColor = 'rgba(255,255,255,.06)'; X.shadowBlur = 140; X.fillStyle = '#0c0c0e'; rrect(0, 0, w, h, r); X.fill(); X.restore();
+  X.save(); rrect(0, 0, w, h, r); X.clip(); X.fillStyle = '#0c0c0e'; X.fillRect(0, 0, w, h);
+  if (img) { const s = Math.min(w / img.width, h / img.height), dw = img.width * s, dh = img.height * s; X.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh); }
+  else { // заглушка: сетка, график роста, подпись
+    X.fillStyle = 'rgba(246,246,248,.07)'; for (let k = 1; k * .24 * h < h; k++) X.fillRect(0, Math.round(k * .24 * h), w, 1);
+    const lf = Math.max(13, Math.floor(w / 34)); setF(500, lf, .16); const [A, D] = metr();
+    const px = .08 * w, pt = .09 * w, pb = .07 * w, lab = A + D, gh = h - pt - pb - lab - .06 * w, gw = w - 2 * px;
+    const P = [[0,46],[10,44],[20,45],[30,40],[40,41],[50,33],[60,35],[70,24],[80,26],[90,12],[100,5]].map(([a, b]) => [px + a / 100 * gw, pt + b / 50 * gh]);
+    X.beginPath(); X.moveTo(px, pt + gh); P.forEach(p => X.lineTo(...p)); X.lineTo(px + gw, pt + gh); X.closePath(); X.fillStyle = 'rgba(246,246,248,.07)'; X.fill();
+    X.beginPath(); P.forEach((p, i) => i ? X.lineTo(...p) : X.moveTo(...p)); X.lineWidth = 3; X.lineJoin = 'round'; X.strokeStyle = FG; X.stroke();
+    X.fillStyle = '#6d6d76'; X.textAlign = 'left'; X.fillText('СЮДА СКРИН ИЗ АНАЛИТИКИ', px, h - pb - lab + A);
+  }
+  X.restore();
+  rrect(1, 1, w - 2, h - 2, r - 1); X.lineWidth = 2; X.strokeStyle = 'rgba(246,246,248,.22)'; X.stroke();
+  X.restore();
+}
+
+function render() {
+  const story = S.fmt === 'story', W = story ? 1080 : 1280, H = story ? 1920 : 720, sc = story ? 1 : 2;
+  C.width = W * sc; C.height = H * sc; X.setTransform(sc, 0, 0, sc, 0, 0);
+  X.fillStyle = '#000'; X.fillRect(0, 0, W, H); X.textBaseline = 'alphabetic';
+  let g;
+  if (S.kind === 'stat') {
+    if (story) glow(540, 600, 500, 500, .09); else glow(920, 360, 360, 360, .09);
+    frame(SHOT, story ? [130, 210, 820, 740] : [650, 100, 560, 480]);
+  } else {
+    art(S.bg, story ? [0, 160, 1080, 1100] : [560, 0, 720, 720]);
+    if (story) { g = X.createLinearGradient(0, H, 0, 0); g.addColorStop(0, '#000'); g.addColorStop(.38, '#000'); g.addColorStop(.62, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+      g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.14, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+    else { g = X.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#000'); g.addColorStop(.34, '#000'); g.addColorStop(.62, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+      g = X.createLinearGradient(0, H, 0, 0); g.addColorStop(0, 'rgba(0,0,0,.92)'); g.addColorStop(.12, 'rgba(0,0,0,.6)'); g.addColorStop(.30, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+  }
+  grain(W, H);
+  const stat = S.kind === 'stat';
+  const p = story
+    ? {x: 84, tg: 30, bw: 2.5, m: 48, m2: stat ? 30 : 36, ss: 40, fsBy: n => n < 14 ? 120 : n < 24 ? 100 : 84, mn: 44, nmax: 260, nfit: 900, ml: 20, lf: 42}
+    : {x: 64, tg: 19, bw: 1.5, m: 38, m2: stat ? 22 : 26, ss: stat ? 24 : 26, fsBy: n => n < 18 ? 78 : n < 34 ? 64 : 56, mn: 40, nmax: 170, nfit: 500, ml: 16, lf: 26};
+  const bw = story ? 912 : (stat ? 530 : 540), b = textBlock(p, bw);
+  b.draw(story ? H - 330 - b.H : 64);
+  story ? footer(W, H, 84, 230, 32, 26) : footer(W, H, 64, 52, 20, 17);
+}
+
+// --- интерфейс ---
+let raf = 0; const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { render(); save(); }); };
+function sync() {
+  document.querySelectorAll('.seg').forEach(s => s.querySelectorAll('button').forEach(b => b.classList.toggle('on', S[s.dataset.k] === b.dataset.v)));
+  document.querySelectorAll('.k-text').forEach(e => e.classList.toggle('hide', S.kind !== 'text'));
+  document.querySelectorAll('.k-stat').forEach(e => e.classList.toggle('hide', S.kind !== 'stat'));
+  document.querySelector('.b-glyph').classList.toggle('hide', S.bg !== 'glyph');
+  $('photoL').classList.toggle('hide', S.bg !== 'photo');
+  document.querySelectorAll('#glyphs .chip').forEach(c => c.classList.toggle('on', c.textContent === S.glyph));
+  $('stage').classList.toggle('story', S.fmt === 'story');
+  redraw();
+}
+document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[s.dataset.k] = b.dataset.v; sync(); }));
+['tag', 'title', 'sub', 'num', 'label'].forEach(k => { $(k).value = S[k]; $(k).addEventListener('input', () => { S[k] = $(k).value; redraw(); }); });
+TAGS.forEach(t => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t;
+  c.onclick = () => { let v = t; if (t === 'ДЕНЬ') { const m = /ДЕНЬ\s*(\d+)/i.exec(S.tag); v = 'ДЕНЬ ' + (m ? +m[1] + 1 : 1); } S.tag = $('tag').value = v; redraw(); }; $('tags').appendChild(c); });
+GLYPHS.forEach(t => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.onclick = () => { S.glyph = t; sync(); }; $('glyphs').appendChild(c); });
+function pick(input, labelEl, set) { input.addEventListener('change', () => { const f = input.files[0]; if (!f) return; const u = URL.createObjectURL(f);
+  loadImg(u).then(i => { set(i); labelEl.classList.add('has'); labelEl.querySelector('span').textContent = 'ГОТОВО — НАЖМИ, ЧТОБЫ ПОМЕНЯТЬ'; redraw(); }).catch(() => toast('Не получилось открыть картинку')); }); }
+pick($('photo'), $('photoL'), i => PHOTO = i);
+pick($('shot'), $('shotL'), i => SHOT = i);
+
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 2200); };
+const fname = () => 'monsik_' + (S.fmt === 'story' ? 'story_' : 'post_') + ((S.tag || 'post').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_|_$/g, '') || 'post') + '.png';
+const blob = () => new Promise(r => C.toBlob(r, 'image/png'));
+$('dl').onclick = async () => { const b = await blob(), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Сохранено в загрузки'); };
+$('sh').onclick = async () => { const b = await blob(), f = new File([b], fname(), {type: 'image/png'});
+  if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f]}); } catch (e) {} } else toast('Тут нельзя поделиться — жми «Скачать»'); };
+if (!(navigator.canShare && navigator.canShare({files: [new File([new Blob(['x'])], 'x.png', {type: 'image/png'})]}))) { $('sh').classList.add('hide'); $('btns').classList.add('one'); }
+
+// --- текст поста из заготовок ---
+const TPL = {
+  'ДЕНЬ': [
+    v => `День ${v.day}.\n\n${v.main}.\n${v.sub}\n\nЧто сделал сегодня:\n— [что]\n— [что]\n\nЗавтра: [план].`,
+    v => `День ${v.day} на зарубежном ютубе.\n\n${v.main}.\n${v.sub}\n\nЦифры на сегодня: [подписчики] подписчиков, [просмотры] просмотров.\n\nNO RISK = NO FERRARI`,
+    v => `${v.main}.\n\nДень ${v.day}. ${v.sub || 'Коротко, без воды.'}\n\nГлавное за день: [одно предложение].\nВсё по-честному, как и обещал.`],
+  'ЦИФРЫ': [
+    v => `${v.main}.\n\n${v.sub}\n\nСкрин выше, без фильтров.\nОткуда это: [что сработало].\nЧто дальше: [план].`,
+    v => `Цифры подъехали 📈\n\n${v.main}.\n${v.sub}\n\nДо цели осталось: [сколько].`,
+    v => `Не хвастаюсь, просто отчитываюсь.\n\n${v.main}. ${v.sub}\n\nДумаю, сработало, потому что [почему]. Согласны?`],
+  'ИТОГИ': [
+    v => `Итоги.\n\n${v.main}.\n${v.sub}\n\n— видео вышло: [сколько]\n— просмотры: [сколько]\n— подписчики: +[сколько]\n— лучший ролик: [какой]\n\nДальше: [план].`,
+    v => `Неделя закрыта.\n\n${v.main}. ${v.sub}\n\nЧто сработало: [что].\nЧто нет: [что].\nЧто меняю: [что].\n\nNO RISK = NO FERRARI`],
+  'ЭКСПЕРИМЕНТ': [
+    v => `Эксперимент: ${v.main}.\n\n${v.sub}\n\nЧто проверяю: [что].\nСколько: [дней].\nМоя ставка: [прогноз].\n\nИтог покажу с цифрами.`,
+    v => `Пробую кое-что новое.\n\n${v.main}.\n${v.sub}\n\nЕсли не сработает, тоже расскажу. Ставлю на то, что [прогноз]. Ваш прогноз — в комменты.`],
+  'ПРОВАЛ': [
+    v => `Ну, бывает.\n\n${v.main}. ${v.sub}\n\nПочему, как мне кажется:\n— [причина]\n— [причина]\n\nЧто сделаю иначе: [что].`,
+    v => `Честно: это не зашло.\n\n${v.main}.\n${v.sub}\n\nЯ обещал показывать всё, не только успехи. Вывод: [что понял].`],
+  'ЗАЛЕТЕЛО': [
+    v => `Залетело 🔥\n\n${v.main}. ${v.sub}\n\nПочему, думаю:\n— [причина]\n— [причина]\n\nПопробую повторить и расскажу, получилось или нет.`,
+    v => `Вот это неожиданно.\n\n${v.main}.\n${v.sub}\n\nРолик: [ссылка]\nЧто в нём другого: [что].`],
+  'ВОПРОС': [
+    v => `${v.main}\n\n${v.sub || 'Нужен ваш совет.'}\n\n1 — [вариант]\n2 — [вариант]\n3 — [вариант]\n\nПишите цифру в комменты 👇`,
+    v => `Вопрос к вам.\n\n${v.main} ${v.sub}\n\nОтвечаю на каждый коммент.`],
+  'ВАЖНО': [
+    v => `Важно.\n\n${v.main}.\n${v.sub}\n\n[суть в 2–3 предложениях]`,
+    v => `${v.main}.\n\n${v.sub}\n\nКоротко: [суть].\nПочему это важно: [почему].`],
+  'АНОНС': [
+    v => `${v.main}.\n\n${v.sub || 'Готовлю кое-что новое.'}\n\nПока без подробностей. Включите уведомления 🔔`,
+    v => `Анонс.\n\n${v.main}. ${v.sub}\n\nБудет [одно слово-настроение]. Не пропустите.`],
+  'НОВОЕ': [
+    v => `Новое видео 🎬\n\n${v.main}.\n${v.sub}\n\n👉 [ссылка]\n\nЗалетайте первыми, пока алгоритм решает, давать ли ролику ход.`,
+    v => `Вышло.\n\n${v.main}. ${v.sub}\n\n[ссылка]\n\nЛайк и коммент в первый час реально помогают ролику.`],
+  '*': [
+    v => `${v.main}.\n\n${v.sub}\n\n[твой текст]\n\nNO RISK = NO FERRARI`,
+    v => `${v.tag}.\n\n${v.main}. ${v.sub}\n\n[твой текст]`]
+};
+let lastGen = '';
+function genText() {
+  const tag = S.tag.trim().toUpperCase(), key = Object.keys(TPL).find(k => tag.startsWith(k)) || '*';
+  const v = {tag: S.tag.trim(), sub: S.sub.trim(), day: (/(\d+)/.exec(tag) || [])[1] || '[N]'};
+  v.main = S.kind === 'stat' ? `${S.num.trim()} ${S.label.trim()}`.trim() : S.title.trim();
+  let t = '';
+  for (let i = 0; i < 8; i++) { const list = TPL[key]; t = list[Math.floor(Math.random() * list.length)](v); if (t !== lastGen) break; }
+  lastGen = t;
+  return t.replace(/([.!?…:])\./g, '$1').replace(/^\s*\.\s*/gm, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+}
+$('cap').value = S.cap || '';
+$('cap').addEventListener('input', save);
+$('gen').onclick = () => { $('cap').value = genText(); save(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('cap').value); toast('Текст скопирован'); } catch (e) { $('cap').select(); toast('Выдели и скопируй вручную'); } };
+
+// --- Telegram: токен и канал хранятся только в этом браузере ---
+const TG = {tok: localStorage.getItem('monsik-tg-tok') || '', chan: localStorage.getItem('monsik-tg-chan') || '', title: localStorage.getItem('monsik-tg-title') || ''};
+const normChan = s => { s = s.trim().replace(/^https?:\/\//, '').replace(/^t\.me\//, ''); if (!s) return ''; return /^-?\d+$/.test(s) || s.startsWith('@') ? s : '@' + s; };
+const ERR = [[/unauthorized/i, 'Токен неверный'], [/chat not found/i, 'Канал не найден — проверь @имя'], [/not enough rights|need administrator|not a member|have no rights/i, 'Бот не админ канала или нет права публиковать'],
+             [/too many requests/i, 'Слишком часто, подожди минуту'], [/caption is too long/i, 'Текст слишком длинный'], [/failed to fetch|networkerror|load failed/i, 'Нет связи с Telegram']];
+const human = e => { const m = String(e && e.message || e); const hit = ERR.find(([r]) => r.test(m)); return hit ? hit[1] : m; };
+async function tg(method, data, tok = TG.tok) {
+  const fd = new FormData(); for (const [k, v] of Object.entries(data || {})) Array.isArray(v) ? fd.append(k, v[0], v[1]) : fd.append(k, v);
+  const r = await fetch(`https://api.telegram.org/bot${tok}/${method}`, {method: 'POST', body: fd});
+  const j = await r.json().catch(() => ({ok: false, description: 'ошибка ' + r.status}));
+  if (!j.ok) throw new Error(j.description || 'ошибка ' + r.status); return j.result;
+}
+function tgState() {
+  const ok = TG.tok && TG.chan; $('tgst').textContent = ok ? (TG.title || TG.chan) : 'не подключён'; $('tgst').classList.toggle('ok', !!ok);
+  $('forget').classList.toggle('hide', !TG.tok); $('chan').value = TG.chan; $('tok').value = TG.tok ? '••••••••' : '';
+}
+$('tok').addEventListener('focus', () => { if ($('tok').value.startsWith('•')) $('tok').value = ''; });
+$('chk').onclick = async () => {
+  const typed = $('tok').value.trim(), tok = typed && !typed.startsWith('•') ? typed : TG.tok, chan = normChan($('chan').value);
+  if (!tok || !chan) return toast('Нужны и токен, и канал');
+  $('chk').disabled = true; $('chk').textContent = 'ПРОВЕРЯЮ…';
+  try {
+    const me = await tg('getMe', {}, tok), chat = await tg('getChat', {chat_id: chan}, tok), mem = await tg('getChatMember', {chat_id: chan, user_id: me.id}, tok);
+    if (mem.status !== 'administrator' || mem.can_post_messages === false) throw new Error('need administrator');
+    Object.assign(TG, {tok, chan, title: chat.title || chan});
+    localStorage.setItem('monsik-tg-tok', tok); localStorage.setItem('monsik-tg-chan', chan); localStorage.setItem('monsik-tg-title', TG.title);
+    tgState(); $('tgset').open = false; toast('Подключено: ' + TG.title);
+  } catch (e) { toast(human(e)); }
+  $('chk').disabled = false; $('chk').textContent = 'ПРОВЕРИТЬ И СОХРАНИТЬ';
+};
+$('forget').onclick = () => { ['tok', 'chan', 'title'].forEach(k => localStorage.removeItem('monsik-tg-' + k)); Object.assign(TG, {tok: '', chan: '', title: ''}); tgState(); toast('Токен удалён из браузера'); };
+
+$('pub').onclick = () => {
+  if (!TG.tok || !TG.chan) { $('tgset').open = true; $('tgset').scrollIntoView({behavior: 'smooth', block: 'center'}); return toast('Сначала подключи бота'); }
+  const cap = $('cap').value.trim();
+  if (/\[[^\]]+\]/.test(cap) && !confirm('В тексте остались [скобки] — так и отправить?')) return;
+  $('mto').textContent = TG.title || TG.chan; $('mimg').src = C.toDataURL('image/jpeg', .8); $('mcap').textContent = cap || '(без текста)';
+  $('modal').classList.remove('hide');
+};
+$('mno').onclick = () => $('modal').classList.add('hide');
+$('modal').onclick = e => { if (e.target === $('modal')) $('modal').classList.add('hide'); };
+$('myes').onclick = async () => {
+  const cap = $('cap').value.trim(); $('myes').disabled = true; $('myes').textContent = 'ОТПРАВЛЯЮ…';
+  try {
+    const jpg = await new Promise(r => C.toBlob(r, 'image/jpeg', .93));
+    const long = cap.length > 1024;   // подпись к фото — до 1024 символов, длинный текст идёт отдельным сообщением
+    const msg = await tg('sendPhoto', Object.assign({chat_id: TG.chan, photo: [jpg, 'monsik.jpg']}, cap && !long ? {caption: cap} : {}));
+    if (long) await tg('sendMessage', {chat_id: TG.chan, text: cap});
+    $('modal').classList.add('hide'); toast('Опубликовано ✓');
+    if (TG.chan.startsWith('@')) setTimeout(() => { if (confirm('Открыть пост в Telegram?')) location.href = `https://t.me/${TG.chan.slice(1)}/${msg.message_id}`; }, 400);
+  } catch (e) { toast(human(e)); }
+  $('myes').disabled = false; $('myes').textContent = 'ОТПРАВИТЬ';
+};
+tgState();
+
+(async () => {
+  const n = document.createElement('canvas'); n.width = n.height = 200; const nx = n.getContext('2d'), d = nx.createImageData(200, 200);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } nx.putImageData(d, 0, 0); GRAIN = n;
+  [HOLE, COIN] = await Promise.all([loadImg('hole.webp'), loadImg('coin.webp')]);
+  await Promise.all(['400', '500', '700'].map(w => document.fonts.load(`${w} 40px Unbounded`, 'MONSIK Привет ёЁ 0123')));
+  await document.fonts.ready; sync();
+})();
+</script>
+</body>
+</html>
