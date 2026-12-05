@@ -124,6 +124,14 @@ details.tg[open]{padding-bottom:16px}details.tg[open]>*:not(summary){margin-bott
       <p class="note">Без скрина будет график-заглушка. Скрин никуда не загружается, всё остаётся в телефоне.</p>
     </div>
 
+    <details class="tg" id="carD"><summary>КАРУСЕЛЬ — ВСЕ СЛАЙДЫ РАЗОМ <i id="carSt">0 слайдов</i></summary>
+      <p class="note">Один слайд — одна строка:<br><b>ТЕГ | крупный текст | мелкая подпись | фон</b><br>Фон: дыра, монета, знак !, фото (берётся загруженное выше). Подпись можно пропустить: <b>THE RULE | Не сдаваться | | монета</b>. Формат — тот, что выбран сверху.</p>
+      <textarea id="car" rows="9" placeholder="THE GOAL | Моя цель — свой доход через интернет | | монета"></textarea>
+      <p class="note">Нажми на номер — слайд откроется в превью, его можно проверить.</p>
+      <div class="chips" id="carN"></div>
+      <div class="btns"><button class="big sm" id="carDl" type="button">СКАЧАТЬ ВСЕ</button><button class="big sm ghost" id="carEx" type="button">ПРИМЕР: DAY 001</button></div>
+    </details>
+
     <div class="f"><span>ТЕКСТ ПОСТА</span>
       <textarea id="cap" rows="8" maxlength="4000" placeholder="Нажми «Придумать текст» или напиши свой"></textarea>
       <div class="row"><button class="big ghost sm" id="gen" type="button">ПРИДУМАТЬ ТЕКСТ</button><button class="big ghost sm" id="copy" type="button">СКОПИРОВАТЬ</button></div>
@@ -447,6 +455,39 @@ $('vid').onclick = async () => { const btn = $('vid'), was = btn.textContent; bt
     toast(ext === 'mp4' ? 'Видео сохранено в загрузки' : 'Сохранено в webm: если ТТ не примет, запиши в Chrome на ПК'); }
   catch (e) { toast(e.message || 'Не получилось записать видео'); }
   finally { btn.disabled = false; btn.textContent = was; } };
+// --- карусель: одна строка = один слайд ---
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dlFile = (b, name) => { const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); };
+function carParse() {
+  return $('car').value.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+    const [tag = '', title = '', sub = '', bgw = ''] = l.split('|').map(x => x.trim()), w = bgw.toLowerCase(), g = /^знак\s*(\S{1,2})/i.exec(bgw);
+    const bg = g ? 'glyph' : w.startsWith('мон') ? 'coin' : w.startsWith('фот') ? 'photo' : 'hole';
+    return {tag, title, sub, bg, glyph: g ? g[1] : (S.glyph || '!')}; }); }
+function carApply(x) { Object.assign(S, {kind: 'text'}, x); ['tag', 'title', 'sub'].forEach(k => $(k).value = S[k]); sync(); }
+function carChips() { const sl = carParse(), box = $('carN'); box.innerHTML = '';
+  $('carSt').textContent = sl.length + ' ' + (sl.length % 10 === 1 && sl.length % 100 !== 11 ? 'слайд' : [2, 3, 4].includes(sl.length % 10) && ![12, 13, 14].includes(sl.length % 100) ? 'слайда' : 'слайдов');
+  $('carSt').classList.toggle('ok', sl.length > 0);
+  sl.forEach((x, i) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = String(i + 1).padStart(2, '0');
+    c.onclick = () => { carApply(x); box.querySelectorAll('.chip').forEach(e => e.classList.toggle('on', e === c)); window.scrollTo({top: 0, behavior: 'smooth'}); }; box.appendChild(c); });
+  try { localStorage.setItem('monsik-car', $('car').value); } catch (e) {} }
+$('car').value = localStorage.getItem('monsik-car') || ''; $('car').addEventListener('input', carChips); carChips();
+$('carEx').onclick = () => { if ($('car').value.trim() && !confirm('Заменить то, что сейчас в карусели, на пример?')) return;
+  $('car').value = ['THE BEGINNING | Начинаю путь на зарубежном ютубе | DAY 001 | дыра',
+    'THE GOAL | Моя цель — построить собственный источник дохода через интернет | | монета',
+    'THE START | Начинаю с того, что есть | Один компьютер. Ноль гарантий. | знак 1',
+    'THE MARKET | Мой рынок — англоязычная аудитория | GLOBAL AUDIENCE | дыра',
+    'THE WORK | Идеи. Сценарии. Монтаж. Аналитика. | NO SHORTCUTS | знак !',
+    'THE STRATEGY | Не угадывать. Тестировать. Анализировать. Улучшать. | DATA OVER EMOTIONS | знак %',
+    'THE RULE | Не останавливаться после первых неудач | DISCIPLINE > MOTIVATION | монета',
+    'THE BEGINNING | DAY 001 / 365 | Посмотрим, куда это приведёт. | дыра'].join('\n'); carChips(); };
+$('carDl').onclick = async () => { const sl = carParse(); if (!sl.length) return toast('Сначала впиши слайды — по одному в строке');
+  const btn = $('carDl'), keep = Object.assign({}, S), files = [], pre = 'monsik_' + ({story: 'story_', tt: 'tiktok_'}[S.fmt] || 'post_');
+  btn.disabled = true; btn.textContent = 'ГОТОВЛЮ…';
+  try { for (const [i, x] of sl.entries()) { Object.assign(S, {kind: 'text'}, x); render(); files.push(new File([await blob()], pre + String(i + 1).padStart(2, '0') + '.png', {type: 'image/png'})); } }
+  finally { Object.assign(S, keep); sync(); btn.disabled = false; btn.textContent = 'СКАЧАТЬ ВСЕ'; }
+  // на телефоне — одним «Поделиться» (сразу в галерею или в ТикТок), иначе по одному в загрузки
+  if (navigator.canShare && navigator.canShare({files})) { try { await navigator.share({files}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  for (const f of files) { dlFile(f, f.name); await sleep(350); } toast('Скачано слайдов: ' + files.length); };
 const fname = () => 'monsik_' + ({story: 'story_', tt: 'tiktok_'}[S.fmt] || 'post_') + ((S.tag || 'post').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_|_$/g, '') || 'post') + '.png';
 const blob = () => new Promise(r => C.toBlob(r, 'image/png'));
 $('dl').onclick = async () => { const b = await blob(), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Сохранено в загрузки'); };
