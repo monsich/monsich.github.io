@@ -23,6 +23,10 @@ header span{font-size:10px;letter-spacing:.16em;color:var(--dim)}
 .stage{background:#070708;border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;justify-content:center}
 canvas{display:block;width:100%;height:auto;border-radius:8px}
 .story canvas{width:auto;max-width:100%;max-height:68vh}
+.cv{position:relative;width:100%}.story .cv{width:auto;max-width:100%}
+.safe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:8px;display:none}.tt .safe.on{display:block}
+.tbtn{align-self:center;background:none;border:0;color:var(--dim);font:500 11px Unbounded,sans-serif;letter-spacing:.14em;padding:2px 4px;cursor:pointer;margin-top:-4px}
+.sbtn{display:none;align-self:center;background:none;border:0;color:var(--dim);font:500 11px Unbounded,sans-serif;letter-spacing:.14em;padding:4px;cursor:pointer}.tt~.sbtn,.pv .tt+.sbtn{display:block}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btns.one{grid-template-columns:1fr}
 button,.chip,label.file{font:inherit;color:inherit;cursor:pointer}
@@ -70,20 +74,23 @@ details.tg[open]{padding-bottom:16px}details.tg[open]>*:not(summary){margin-bott
 <div class="wrap">
   <div class="pv" id="pv">
     <header><b>MONSIK</b><span>ГЕНЕРАТОР ПОСТОВ</span></header>
-    <div class="stage" id="stage"><canvas id="c" aria-label="Превью картинки"></canvas></div>
+    <div class="stage" id="stage"><div class="cv"><canvas id="c" aria-label="Превью картинки"></canvas><svg class="safe on" id="safe" viewBox="0 0 1080 1920" aria-hidden="true"><g fill="rgba(255,40,80,.22)" stroke="rgba(255,90,120,.9)" stroke-width="3" stroke-dasharray="14 10"><rect x="0" y="0" width="1080" height="160"/><rect x="930" y="700" width="150" height="900"/><rect x="0" y="1480" width="930" height="440"/></g><g fill="#fff" font-family="Unbounded,sans-serif" font-size="30" font-weight="500" letter-spacing="3" opacity=".9"><text x="540" y="95" text-anchor="middle">ВКЛАДКИ ТИКТОКА</text><text x="1005" y="1150" text-anchor="middle" transform="rotate(90 1005 1150)">КНОПКИ</text><text x="465" y="1710" text-anchor="middle">НИК, ОПИСАНИЕ, МУЗЫКА</text></g></svg></div></div>
+    <button class="sbtn" id="sbtn" type="button">СКРЫТЬ РАЗМЕТКУ ТТ</button>
     <div class="btns" id="btns">
       <button class="big" id="dl" type="button">СКАЧАТЬ</button>
       <button class="big ghost" id="sh" type="button">ПОДЕЛИТЬСЯ</button>
     </div>
+    <button class="big ghost" id="vid" type="button">ВИДЕО-ОБЛОЖКА · 3 СЕК</button>
+    <button class="tbtn" id="sndb" type="button">ЗВУК: ВКЛ</button>
     <button class="big tgb" id="pub" type="button">ОПУБЛИКОВАТЬ В КАНАЛ</button>
   </div>
 
   <form id="form" autocomplete="off" onsubmit="return false">
     <div class="f"><span>ФОРМАТ</span>
-      <div class="seg" data-k="fmt"><button type="button" data-v="post">ПОСТ 16:9</button><button type="button" data-v="story">СТОРИС 9:16</button></div>
+      <div class="seg" data-k="fmt"><button type="button" data-v="post">ПОСТ 16:9</button><button type="button" data-v="story">СТОРИС 9:16</button><button type="button" data-v="tt">ТИКТОК 9:16</button></div>
     </div>
     <div class="f"><span>ТИП</span>
-      <div class="seg" data-k="kind"><button type="button" data-v="text">ЗАГОЛОВОК</button><button type="button" data-v="stat">ЦИФРА + СКРИН</button></div>
+      <div class="seg" data-k="kind"><button type="button" data-v="text">ЗАГОЛОВОК</button><button type="button" data-v="stat">ЦИФРА + СКРИН</button><button type="button" data-v="cmp">БЫЛО → СТАЛО</button></div>
     </div>
 
     <div class="f"><span>ТЕГ</span>
@@ -92,10 +99,11 @@ details.tg[open]{padding-bottom:16px}details.tg[open]>*:not(summary){margin-bott
     </div>
 
     <div class="f k-text"><span>ЗАГОЛОВОК</span><textarea id="title" rows="2" maxlength="60"></textarea></div>
-    <div class="row k-stat">
-      <div class="f"><span>ЦИФРА</span><input type="text" id="num" maxlength="12"></div>
+    <div class="row k-num">
+      <div class="f"><span id="numT">ЦИФРА</span><input type="text" id="num" maxlength="12"></div>
       <div class="f"><span>ЧТО ЗА ЦИФРА</span><input type="text" id="label" maxlength="40"></div>
     </div>
+    <div class="f k-cmp"><span>СТАЛО</span><input type="text" id="num2" maxlength="12"></div>
     <div class="f"><span>ПОДПИСЬ <i style="font-style:normal;opacity:.6">(можно пусто)</i></span><textarea id="sub" rows="2" maxlength="90"></textarea></div>
 
     <div class="f k-text"><span>КАРТИНКА</span>
@@ -103,8 +111,10 @@ details.tg[open]{padding-bottom:16px}details.tg[open]>*:not(summary){margin-bott
       <div class="glyphs b-glyph" id="glyphs"></div>
       <label class="file b-photo" id="photoL"><input type="file" accept="image/*" id="photo"><span>ВЫБРАТЬ ФОТО ИЛИ КАДР</span></label>
     </div>
-    <div class="f k-stat"><span>СКРИН АНАЛИТИКИ</span>
+    <div class="f k-shot"><span id="shotT">СКРИН АНАЛИТИКИ</span>
       <label class="file" id="shotL"><input type="file" accept="image/*" id="shot"><span>ВЫБРАТЬ СКРИН</span></label>
+      <span class="k-cmp" style="margin-top:6px">СКРИН «СТАЛО»</span>
+      <label class="file k-cmp" id="shot2L"><input type="file" accept="image/*" id="shot2"><span>ВЫБРАТЬ СКРИН</span></label>
       <p class="note">Без скрина будет график-заглушка. Скрин никуда не загружается, всё остаётся в телефоне.</p>
     </div>
 
@@ -140,15 +150,15 @@ const GLYPHS = ['!', '?', '$', '7', '%', '+', '1', '0'];
 
 // --- состояние, запоминается в телефоне ---
 const DEF = {fmt: 'post', kind: 'text', tag: 'ДЕНЬ 1', title: 'Начинаю путь на зарубежном ютубе', sub: 'Без курсов и сказок. Только цифры.',
-             num: '+1 240', label: 'просмотров за неделю', bg: 'hole', glyph: '!'};
+             num: '+1 240', num2: '1 240', label: 'просмотров за неделю', bg: 'hole', glyph: '!'};
 let S = Object.assign({}, DEF);
 try { Object.assign(S, JSON.parse(localStorage.getItem('monsik-post') || '{}')); } catch (e) {}
 // #raw&fmt=story&kind=stat — только картинка в натуральную величину (для проверки)
 const RAW = new URLSearchParams(location.hash.slice(1)); if (RAW.has('raw')) { for (const [k, v] of RAW) if (k in DEF) S[k] = v;
-  document.head.insertAdjacentHTML('beforeend', '<style>body{padding:0}.wrap{display:block;max-width:none}.wrap>*:not(.pv),.pv>*:not(.stage){display:none!important}.stage{border:0;padding:0;border-radius:0}canvas,.story canvas{width:auto!important;max-height:none!important;border-radius:0}</style>'); }
-let PHOTO = null, SHOT = null, HOLE, COIN, GRAIN;
-const save = () => { try { const {fmt, kind, tag, title, sub, num, label, bg, glyph} = S;
-  localStorage.setItem('monsik-post', JSON.stringify({fmt, kind, tag, title, sub, num, label, bg: bg === 'photo' ? 'hole' : bg, glyph, cap: $('cap').value})); } catch (e) {} };
+  document.head.insertAdjacentHTML('beforeend', '<style>body{padding:0}.wrap{display:block;max-width:none}.wrap>*:not(.pv),.pv>*:not(.stage){display:none!important}.stage{border:0;padding:0;border-radius:0}canvas,.story canvas{width:auto!important;max-height:none!important;border-radius:0}.safe,.sbtn{display:none!important}</style>'); }
+let ANIM = null, PHOTO = null, SHOT = null, SHOT2 = null, HOLE, COIN, GRAIN;
+const save = () => { try { const {fmt, kind, tag, title, sub, num, num2, label, bg, glyph} = S;
+  localStorage.setItem('monsik-post', JSON.stringify({fmt, kind, tag, title, sub, num, num2, label, bg: bg === 'photo' ? 'hole' : bg, glyph, cap: $('cap').value})); } catch (e) {} };
 
 // --- рисование ---
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -190,9 +200,25 @@ function textBlock(p, width0) {
     const ph = A + D + 1.11 * p.tg + 2 * p.bw, pw = tw + 1.9 * p.tg + 2 * p.bw;
     items.push({m: 0, h: ph, d: y => { setF(500, p.tg, .16); X.lineWidth = p.bw; X.strokeStyle = FG; rrect(p.x + p.bw / 2, y + p.bw / 2, pw - p.bw, ph - p.bw, ph / 2); X.stroke();
       X.fillStyle = FG; X.fillText(t, p.x + p.bw + .95 * p.tg, y + p.bw + .58 * p.tg + A); }}); }
+  if (S.kind === 'cmp') {
+    const a = S.num.trim() || '0', z = S.num2.trim() || '0';
+    const fl = ANIM ? (ANIM.fit.num || '0').length + (ANIM.fit.num2 || '0').length : a.length + z.length;
+    const nf = Math.min(p.nmax * .62, p.nfit / (fl * .74 + 1.6)); setF(700, nf, -.05);
+    const [A, D] = metr(), lh = .9 * nf, wa = width(a), gap = .8 * nf, bx = p.x + wa + gap;
+    setF(500, p.tg, .16); const [A3, D3] = metr(), th = A3 + D3 + .45 * p.tg;
+    items.push({m: items.length ? p.mn : 0, h: th + lh, d: y => {
+      setF(500, p.tg, .16); X.fillStyle = DIM; X.fillText('БЫЛО', p.x, y + A3); X.fillStyle = FG; X.fillText('СТАЛО', bx, y + A3);
+      const yb = y + th, base = yb + (lh - A - D) / 2 + A; setF(700, nf, -.05);
+      X.fillStyle = '#6d6d76'; X.fillText(a, p.x, base); X.fillStyle = FG; X.fillText(z, bx, base);
+      const ax = p.x + wa + .2 * gap, aw = .5 * gap, ay = base - .36 * nf, k = .36 * aw;
+      X.save(); X.strokeStyle = DIM; X.lineWidth = Math.max(2, .05 * nf); X.lineCap = X.lineJoin = 'round'; X.beginPath();
+      X.moveTo(ax, ay); X.lineTo(ax + aw, ay); X.moveTo(ax + aw - k, ay - k); X.lineTo(ax + aw, ay); X.lineTo(ax + aw - k, ay + k); X.stroke(); X.restore(); }});
+  }
   if (S.kind === 'stat') {
-    const n = S.num.trim() || '0'; const nf = Math.min(p.nmax, p.nfit / (n.length * .74)); setF(700, nf, -.05); const [A, D] = metr(), lh = .9 * nf;
+    const n = S.num.trim() || '0'; const nf = Math.min(p.nmax, p.nfit / ((ANIM ? ANIM.fit.num || '0' : n).length * .74)); setF(700, nf, -.05); const [A, D] = metr(), lh = .9 * nf;
     items.push({m: items.length ? p.mn : 0, h: lh, d: y => { setF(700, nf, -.05); X.fillStyle = FG; X.fillText(n, p.x, y + (lh - A - D) / 2 + A); }});
+  }
+  if (S.kind === 'stat' || S.kind === 'cmp') {
     if (S.label.trim()) { setF(500, p.lf, .02); const [A2, D2] = metr(), ls = wrap(S.label, width0);
       items.push({m: p.ml, h: ls.length * (A2 + D2), d: y => { setF(500, p.lf, .02); X.fillStyle = FG; ls.forEach((l, i) => X.fillText(l, p.x, y + i * (A2 + D2) + A2)); }}); }
   } else if (S.title.trim()) {
@@ -203,7 +229,8 @@ function textBlock(p, width0) {
   if (S.sub.trim()) { setF(400, p.ss, -.01); const [A, D] = metr(), lh = 1.35 * p.ss, ls = wrap(S.sub, width0);
     items.push({m: items.length ? p.m2 : 0, h: ls.length * lh, d: y => { setF(400, p.ss, -.01); X.fillStyle = DIM; ls.forEach((l, i) => X.fillText(l, p.x, y + i * lh + (lh - A - D) / 2 + A)); }}); }
   const H = items.reduce((s, it) => s + it.m + it.h, 0);
-  return {H, draw: top => { let y = top; X.textBaseline = 'alphabetic'; X.textAlign = 'left'; for (const it of items) { y += it.m; it.d(y); y += it.h; } }};
+  return {H, draw: top => { const an = ANIM && ANIM.a !== undefined; let y = top + (an ? ANIM.dy : 0); X.save(); if (an) X.globalAlpha = ANIM.a;
+    X.textBaseline = 'alphabetic'; X.textAlign = 'left'; for (const it of items) { y += it.m; it.d(y); y += it.h; } X.restore(); }};
 }
 
 function footer(W, H, side, bottom, fb, fo) {
@@ -215,9 +242,9 @@ function footer(W, H, side, bottom, fb, fo) {
     setF(500, fo, .14); X.fillStyle = DIM; X.textAlign = 'right'; X.fillText('NO RISK = NO FERRARI', W - side + .14 * fo * 0, top + A2); X.restore(); }
 }
 
-function frame(img, [x, y, w, h]) {
+function frame(img, [x, y, w, h], o = {}) {
   const r = Math.floor(w / 26);
-  X.save(); X.translate(x + w / 2, y + h / 2); X.rotate(-2 * Math.PI / 180); X.translate(-w / 2, -h / 2);
+  X.save(); X.translate(x + w / 2, y + h / 2); X.rotate((o.rot ?? -2) * Math.PI / 180); X.translate(-w / 2, -h / 2);
   X.save(); X.shadowColor = '#000'; X.shadowBlur = 90; X.shadowOffsetY = 30; X.fillStyle = '#0c0c0e'; rrect(0, 0, w, h, r); X.fill(); X.restore();
   X.save(); X.shadowColor = 'rgba(255,255,255,.06)'; X.shadowBlur = 140; X.fillStyle = '#0c0c0e'; rrect(0, 0, w, h, r); X.fill(); X.restore();
   X.save(); rrect(0, 0, w, h, r); X.clip(); X.fillStyle = '#0c0c0e'; X.fillRect(0, 0, w, h);
@@ -226,24 +253,33 @@ function frame(img, [x, y, w, h]) {
     X.fillStyle = 'rgba(246,246,248,.07)'; for (let k = 1; k * .24 * h < h; k++) X.fillRect(0, Math.round(k * .24 * h), w, 1);
     const lf = Math.max(13, Math.floor(w / 34)); setF(500, lf, .16); const [A, D] = metr();
     const px = .08 * w, pt = .09 * w, pb = .07 * w, lab = A + D, gh = h - pt - pb - lab - .06 * w, gw = w - 2 * px;
-    const P = [[0,46],[10,44],[20,45],[30,40],[40,41],[50,33],[60,35],[70,24],[80,26],[90,12],[100,5]].map(([a, b]) => [px + a / 100 * gw, pt + b / 50 * gh]);
+    const P = (o.flat ? [[0,46],[10,45],[20,46],[30,44],[40,45],[50,43],[60,44],[70,42],[80,43],[90,41],[100,40]] : [[0,46],[10,44],[20,45],[30,40],[40,41],[50,33],[60,35],[70,24],[80,26],[90,12],[100,5]]).map(([a, b]) => [px + a / 100 * gw, pt + b / 50 * gh]);
     X.beginPath(); X.moveTo(px, pt + gh); P.forEach(p => X.lineTo(...p)); X.lineTo(px + gw, pt + gh); X.closePath(); X.fillStyle = 'rgba(246,246,248,.07)'; X.fill();
     X.beginPath(); P.forEach((p, i) => i ? X.lineTo(...p) : X.moveTo(...p)); X.lineWidth = 3; X.lineJoin = 'round'; X.strokeStyle = FG; X.stroke();
-    X.fillStyle = '#6d6d76'; X.textAlign = 'left'; X.fillText('СЮДА СКРИН ИЗ АНАЛИТИКИ', px, h - pb - lab + A);
+    X.fillStyle = '#6d6d76'; X.textAlign = 'left'; X.fillText(o.tag ? 'СЮДА СКРИН' : 'СЮДА СКРИН ИЗ АНАЛИТИКИ', px, h - pb - lab + A);
   }
+  if (o.tag) { const f = Math.max(14, Math.floor(w / 22)); setF(500, f, .16); const [A, D] = metr(), ph = A + D + f, pw = width(o.tag) + 1.6 * f, m = .06 * w;
+    X.fillStyle = o.hi ? FG : 'rgba(0,0,0,.78)'; rrect(m, m, pw, ph, ph / 2); X.fill(); if (!o.hi) { X.lineWidth = 1.5; X.strokeStyle = 'rgba(246,246,248,.35)'; X.stroke(); }
+    X.fillStyle = o.hi ? '#000' : DIM; X.textAlign = 'left'; X.fillText(o.tag, m + .8 * f, m + .5 * f + A); }
   X.restore();
   rrect(1, 1, w - 2, h - 2, r - 1); X.lineWidth = 2; X.strokeStyle = 'rgba(246,246,248,.22)'; X.stroke();
   X.restore();
 }
 
 function render() {
+  if (S.fmt === 'tt') return renderTT();
   const story = S.fmt === 'story', W = story ? 1080 : 1280, H = story ? 1920 : 720, sc = story ? 1 : 2;
   C.width = W * sc; C.height = H * sc; X.setTransform(sc, 0, 0, sc, 0, 0);
   X.fillStyle = '#000'; X.fillRect(0, 0, W, H); X.textBaseline = 'alphabetic';
   let g;
+  if (ANIM && ANIM.bg) X.drawImage(ANIM.bg, 0, 0, W, H); else {
   if (S.kind === 'stat') {
     if (story) glow(540, 600, 500, 500, .09); else glow(920, 360, 360, 360, .09);
     frame(SHOT, story ? [130, 210, 820, 740] : [650, 100, 560, 480]);
+  } else if (S.kind === 'cmp') {
+    if (story) glow(540, 560, 520, 480, .09); else glow(920, 360, 380, 340, .09);
+    frame(SHOT, story ? [60, 250, 470, 640] : [590, 175, 320, 430], {rot: -4, flat: true, tag: 'БЫЛО'});
+    frame(SHOT2, story ? [550, 210, 470, 660] : [900, 120, 330, 450], {rot: 2, tag: 'СТАЛО', hi: true});
   } else {
     art(S.bg, story ? [0, 160, 1080, 1100] : [560, 0, 720, 720]);
     if (story) { g = X.createLinearGradient(0, H, 0, 0); g.addColorStop(0, '#000'); g.addColorStop(.38, '#000'); g.addColorStop(.62, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
@@ -251,8 +287,9 @@ function render() {
     else { g = X.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#000'); g.addColorStop(.34, '#000'); g.addColorStop(.62, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
       g = X.createLinearGradient(0, H, 0, 0); g.addColorStop(0, 'rgba(0,0,0,.92)'); g.addColorStop(.12, 'rgba(0,0,0,.6)'); g.addColorStop(.30, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H); }
   }
-  grain(W, H);
-  const stat = S.kind === 'stat';
+  grain(W, H); }
+  if (ANIM && ANIM.noText) return;
+  const stat = S.kind !== 'text';
   const p = story
     ? {x: 84, tg: 30, bw: 2.5, m: 48, m2: stat ? 30 : 36, ss: 40, fsBy: n => n < 14 ? 120 : n < 24 ? 100 : 84, mn: 44, nmax: 260, nfit: 900, ml: 20, lf: 42}
     : {x: 64, tg: 19, bw: 1.5, m: 38, m2: stat ? 22 : 26, ss: stat ? 24 : 26, fsBy: n => n < 18 ? 78 : n < 34 ? 64 : 56, mn: 40, nmax: 170, nfit: 500, ml: 16, lf: 26};
@@ -261,20 +298,44 @@ function render() {
   story ? footer(W, H, 84, 230, 32, 26) : footer(W, H, 64, 52, 20, 17);
 }
 
+// тикток: хук крупно в верхней трети, всё важное вне зон интерфейса (верх 160, справа 150, снизу 440)
+function renderTT() {
+  const W = 1080, H = 1920; C.width = W; C.height = H; X.setTransform(1, 0, 0, 1, 0, 0);
+  X.fillStyle = '#000'; X.fillRect(0, 0, W, H); X.textBaseline = 'alphabetic';
+  const stat = S.kind !== 'text', TOP = 300;
+  const p = {x: 84, tg: 30, bw: 2.5, m: 44, m2: stat ? 28 : 34, ss: 40, fsBy: n => n < 14 ? 128 : n < 24 ? 108 : 92, mn: 40, nmax: 260, nfit: 800, ml: 18, lf: 42};
+  const b = textBlock(p, 820); let g;
+  if (ANIM && ANIM.bg) X.drawImage(ANIM.bg, 0, 0); else {
+  if (S.kind === 'cmp') { const y = Math.min(TOP + b.H + 90, 1460 - 600), h = Math.min(620, 1460 - y);
+    glow(480, y + h / 2, 480, 480, .09); frame(SHOT, [70, y + 20, 410, h - 20], {rot: -4, flat: true, tag: 'БЫЛО'}); frame(SHOT2, [490, y, 420, h], {rot: 2, tag: 'СТАЛО', hi: true}); }
+  else if (stat) { const y = Math.min(TOP + b.H + 80, 1460 - 560), h = Math.min(640, 1460 - y);
+    glow(480, y + h / 2, 480, 480, .09); frame(SHOT, [90, y, 800, h]); }
+  else { const y = Math.max(560, TOP + b.H - 120); art(S.bg, [0, y, 1080, 1920 - y]);
+    g = X.createLinearGradient(0, 0, 0, H); const t = Math.min(.6, (TOP + b.H + 40) / H);
+    g.addColorStop(0, '#000'); g.addColorStop(t, '#000'); g.addColorStop(Math.min(.95, t + .16), 'rgba(0,0,0,0)');
+    g.addColorStop(.78, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+  grain(W, H); }
+  if (ANIM && ANIM.noText) return;
+  b.draw(TOP);
+  footer(1000, H, 84, H - 236, 32, 26);
+}
+
 // --- интерфейс ---
 let raf = 0; const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { render(); save(); }); };
 function sync() {
   document.querySelectorAll('.seg').forEach(s => s.querySelectorAll('button').forEach(b => b.classList.toggle('on', S[s.dataset.k] === b.dataset.v)));
   document.querySelectorAll('.k-text').forEach(e => e.classList.toggle('hide', S.kind !== 'text'));
-  document.querySelectorAll('.k-stat').forEach(e => e.classList.toggle('hide', S.kind !== 'stat'));
+  document.querySelectorAll('.k-num,.k-shot').forEach(e => e.classList.toggle('hide', S.kind === 'text'));
+  document.querySelectorAll('.k-cmp').forEach(e => e.classList.toggle('hide', S.kind !== 'cmp'));
+  $('numT').textContent = S.kind === 'cmp' ? 'БЫЛО' : 'ЦИФРА'; $('shotT').textContent = S.kind === 'cmp' ? 'СКРИН «БЫЛО»' : 'СКРИН АНАЛИТИКИ';
   document.querySelector('.b-glyph').classList.toggle('hide', S.bg !== 'glyph');
   $('photoL').classList.toggle('hide', S.bg !== 'photo');
   document.querySelectorAll('#glyphs .chip').forEach(c => c.classList.toggle('on', c.textContent === S.glyph));
-  $('stage').classList.toggle('story', S.fmt === 'story');
+  $('stage').classList.toggle('story', S.fmt !== 'post'); $('stage').classList.toggle('tt', S.fmt === 'tt');
   redraw();
 }
 document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[s.dataset.k] = b.dataset.v; sync(); }));
-['tag', 'title', 'sub', 'num', 'label'].forEach(k => { $(k).value = S[k]; $(k).addEventListener('input', () => { S[k] = $(k).value; redraw(); }); });
+['tag', 'title', 'sub', 'num', 'num2', 'label'].forEach(k => { $(k).value = S[k]; $(k).addEventListener('input', () => { S[k] = $(k).value; redraw(); }); });
 TAGS.forEach(t => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t;
   c.onclick = () => { let v = t; if (t === 'ДЕНЬ') { const m = /ДЕНЬ\s*(\d+)/i.exec(S.tag); v = 'ДЕНЬ ' + (m ? +m[1] + 1 : 1); } S.tag = $('tag').value = v; redraw(); }; $('tags').appendChild(c); });
 GLYPHS.forEach(t => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.onclick = () => { S.glyph = t; sync(); }; $('glyphs').appendChild(c); });
@@ -282,9 +343,87 @@ function pick(input, labelEl, set) { input.addEventListener('change', () => { co
   loadImg(u).then(i => { set(i); labelEl.classList.add('has'); labelEl.querySelector('span').textContent = 'ГОТОВО — НАЖМИ, ЧТОБЫ ПОМЕНЯТЬ'; redraw(); }).catch(() => toast('Не получилось открыть картинку')); }); }
 pick($('photo'), $('photoL'), i => PHOTO = i);
 pick($('shot'), $('shotL'), i => SHOT = i);
+pick($('shot2'), $('shot2L'), i => SHOT2 = i);
 
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 2200); };
-const fname = () => 'monsik_' + (S.fmt === 'story' ? 'story_' : 'post_') + ((S.tag || 'post').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_|_$/g, '') || 'post') + '.png';
+$('sbtn').onclick = () => { const on = $('safe').classList.toggle('on'); $('sbtn').textContent = on ? 'СКРЫТЬ РАЗМЕТКУ ТТ' : 'ПОКАЗАТЬ РАЗМЕТКУ ТТ'; };
+// --- видео-обложка: цифры набегают от 0 (или от «было») до итога ---
+function numParse(str) { const m = /^(\D*?)(\d[\d\s.,]*\d|\d)(.*)$/.exec(str.trim()); if (!m) return null;
+  let body = m[2]; const sp = /\d\s+\d/.test(body); body = body.replace(/\s+/g, '');
+  let dec = 0, ds = '.', grp = sp ? ' ' : '';
+  const d = /[.,](\d{1,2})$/.exec(body); if (d) { dec = d[1].length; ds = body[body.length - dec - 1]; }
+  else if (/,\d{3}$/.test(body)) grp = ',';
+  const v = parseFloat(body.slice(0, d ? body.length - dec - 1 : body.length).replace(/[.,]/g, '') + (d ? '.' + d[1] : ''));
+  return isFinite(v) ? {pre: m[1], suf: m[3], v, dec, ds, grp} : null; }
+function numFmt(n, v) { let [i, f] = Math.abs(v).toFixed(n.dec).split('.');
+  if (n.grp) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, n.grp); return n.pre + (v < 0 ? '-' : '') + i + (f ? n.ds + f : '') + n.suf; }
+// звук обложки: тики при счёте (реже к концу, как у замедляющегося счётчика) и мягкий удар, когда цифра встала
+let SND = localStorage.getItem('monsik-snd') !== 'off';
+function soundTrack(ac, out, plan) {
+  const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = noise.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const env = (g, t, peak, atk, dec) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + atk); g.gain.exponentialRampToValueAtTime(1e-4, t + atk + dec); };
+  const nz = (t, dur, type, f, q, peak, atk, dec) => { const n = ac.createBufferSource(); n.buffer = noise; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    const g = ac.createGain(); env(g, t, peak, atk, dec); n.connect(fl).connect(g).connect(out); n.start(t); n.stop(t + dur); return fl; };
+  const tone = (t, type, f0, f1, peak, atk, dec) => { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + atk + dec);
+    const g = ac.createGain(); env(g, t, peak, atk, dec); o.connect(g).connect(out); o.start(t); o.stop(t + atk + dec + .05); };
+  return base => {
+    plan.ticks.forEach((t, i) => { const T = base + t, f = 1500 + i * 45;   // короткий «тик»: высокий блип + щелчок
+      tone(T, 'sine', f, 0, .16, .001, .03); tone(T, 'sine', f * 2.01, 0, .04, .001, .015); nz(T, .02, 'highpass', 4000, .7, .05, .0005, .008); });
+    if (plan.whoosh) { const T = base, fl = nz(T, .5, 'bandpass', 500, 1.2, .05, .3, .18);   // мягкий «вжух» при появлении текста
+      fl.frequency.setValueAtTime(400, T); fl.frequency.exponentialRampToValueAtTime(2600, T + .42); }
+    const H = base + plan.hit, k = plan.soft ? .6 : 1;                         // удар: саб + атака + хвост
+    tone(H, 'sine', 95, 38, .85 * k, .004, .5); tone(H, 'triangle', 180, 60, .18 * k, .002, .12);
+    nz(H, .03, 'highpass', 2500, .7, .22 * k, .0008, .02); nz(H, .9, 'lowpass', 900, .5, .09 * k, .01, .7);
+    tone(H + .01, 'sine', 1320, 0, .03 * k, .02, 1.1); tone(H + .01, 'sine', 1980, 0, .015 * k, .02, 1.0);  // тихий звон после
+  };
+}
+async function recordVideo() {
+  const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4',
+                 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9', 'video/webm'];
+  const type = window.MediaRecorder && C.captureStream && types.find(t => (SND || !/mp4a|opus/.test(t)) && MediaRecorder.isTypeSupported(t));
+  if (!type) throw new Error('Этот браузер не умеет записывать видео. Открой генератор в Chrome');
+  const o = {num: S.num, num2: S.num2}, a = numParse(S.num), z = numParse(S.num2), from = S.kind === 'cmp' && a ? a.v : 0;
+  const fit = {num: o.num.trim(), num2: o.num2.trim()};
+  ANIM = {noText: true, fit}; render();
+  const bg = document.createElement('canvas'); bg.width = C.width; bg.height = C.height; bg.getContext('2d').drawImage(C, 0, 0);
+  ANIM = {bg, fit, a: 0, dy: 0};
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3), DUR = 3.2, C0 = .3, CL = 1.3;
+  const ease2 = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 2);
+  const counts = (S.kind === 'stat' && a) || (S.kind === 'cmp' && z);
+  const at = t => { ANIM.a = ease(t / .4); ANIM.dy = (1 - ANIM.a) * (S.fmt === 'post' ? 24 : 48); const k = ease2((t - C0) / CL);
+    if (S.kind === 'stat' && a) S.num = numFmt(a, a.v * k);
+    if (S.kind === 'cmp' && z) S.num2 = numFmt(z, from + (z.v - from) * k);
+    try { render(); } finally { S.num = o.num; S.num2 = o.num2; } };
+  // тики там, где счётчик проходит i/N пути: ease обратная → время
+  const N = 14, plan = counts ? {ticks: Array.from({length: N}, (_, i) => C0 + (CL - .09) * Math.pow(i / N, 1.7)), hit: C0 + CL, whoosh: true}
+                              : {ticks: [], whoosh: true, hit: .4, soft: true};
+  let ac = null, st = null;
+  try {
+    at(0);
+    st = C.captureStream(30); let fire = null;
+    if (SND && /mp4a|opus|webm$|mp4$/.test(type)) { ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
+      const dest = ac.createMediaStreamDestination(), comp = ac.createDynamicsCompressor(), mg = ac.createGain(); mg.gain.value = .9;
+      comp.threshold.value = -10; comp.ratio.value = 8; comp.attack.value = .002; comp.release.value = .15; mg.connect(comp).connect(dest);
+      st = new MediaStream([...st.getVideoTracks(), ...dest.stream.getAudioTracks()]); fire = soundTrack(ac, mg, plan); }
+    const rec = new MediaRecorder(st, {mimeType: type, videoBitsPerSecond: 10e6, audioBitsPerSecond: 192e3}), parts = [];
+    rec.ondataavailable = e => e.data.size && parts.push(e.data); const stopped = new Promise(r => rec.onstop = r);
+    rec.start();
+    await new Promise(done => { let t0 = 0; const step = now => { if (!t0) { t0 = now; fire && fire(ac.currentTime + .005); }
+      const t = (now - t0) / 1000; at(Math.min(t, DUR)); t < DUR ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
+    rec.stop(); await stopped;
+    return {blob: new Blob(parts, {type: type.split(';')[0]}), ext: type.includes('mp4') ? 'mp4' : 'webm'};
+  } finally { st && st.getTracks().forEach(t => t.stop()); ac && ac.close(); ANIM = null; render(); }
+}
+const sndUI = () => $('sndb').textContent = SND ? 'ЗВУК: ВКЛ' : 'ЗВУК: ВЫКЛ'; sndUI();
+$('sndb').onclick = () => { SND = !SND; localStorage.setItem('monsik-snd', SND ? 'on' : 'off'); sndUI(); };
+$('vid').onclick = async () => { const btn = $('vid'), was = btn.textContent; btn.disabled = true; btn.textContent = 'ЗАПИСЫВАЮ…';
+  try { const {blob: b, ext} = await recordVideo(), u = URL.createObjectURL(b), l = document.createElement('a');
+    l.href = u; l.download = fname().replace(/\.png$/, '.' + ext); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
+    toast(ext === 'mp4' ? 'Видео сохранено в загрузки' : 'Сохранено в webm: если ТТ не примет, запиши в Chrome на ПК'); }
+  catch (e) { toast(e.message || 'Не получилось записать видео'); }
+  finally { btn.disabled = false; btn.textContent = was; } };
+const fname = () => 'monsik_' + ({story: 'story_', tt: 'tiktok_'}[S.fmt] || 'post_') + ((S.tag || 'post').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_|_$/g, '') || 'post') + '.png';
 const blob = () => new Promise(r => C.toBlob(r, 'image/png'));
 $('dl').onclick = async () => { const b = await blob(), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Сохранено в загрузки'); };
 $('sh').onclick = async () => { const b = await blob(), f = new File([b], fname(), {type: 'image/png'});
@@ -322,6 +461,10 @@ const TPL = {
   'АНОНС': [
     v => `${v.main}.\n\n${v.sub || 'Готовлю кое-что новое.'}\n\nПока без подробностей. Включите уведомления 🔔`,
     v => `Анонс.\n\n${v.main}. ${v.sub}\n\nБудет [одно слово-настроение]. Не пропустите.`],
+  'CMP': [
+    v => `Было → стало.\n\nБыло: ${v.a} ${v.lab}.\nСтало: ${v.z} ${v.lab}.\n${v.sub}\n\nЧто изменил: [что].\nЧто сработало сильнее всего: [что].\n\nДальше: [план].\n\nNO RISK = NO FERRARI`,
+    v => `${v.sub || 'Сравниваю, что было и что стало.'}\n\n${v.a} → ${v.z} ${v.lab}.\n\nЗа [срок]. Без накруток и рекламы.\nГлавный вывод: [что понял].`,
+    v => `Два скрина: [дата] и сегодня.\n\n${v.a} → ${v.z} ${v.lab}.\n${v.sub}\n\nЧестно: [как к этому относишься].\nСледующая цель: [цель].`],
   'НОВОЕ': [
     v => `Новое видео 🎬\n\n${v.main}.\n${v.sub}\n\n👉 [ссылка]\n\nЗалетайте первыми, пока алгоритм решает, давать ли ролику ход.`,
     v => `Вышло.\n\n${v.main}. ${v.sub}\n\n[ссылка]\n\nЛайк и коммент в первый час реально помогают ролику.`],
@@ -331,8 +474,9 @@ const TPL = {
 };
 let lastGen = '';
 function genText() {
-  const tag = S.tag.trim().toUpperCase(), key = Object.keys(TPL).find(k => tag.startsWith(k)) || '*';
+  const tag = S.tag.trim().toUpperCase(), key = S.kind === 'cmp' ? 'CMP' : Object.keys(TPL).find(k => tag.startsWith(k)) || '*';
   const v = {tag: S.tag.trim(), sub: S.sub.trim(), day: (/(\d+)/.exec(tag) || [])[1] || '[N]'};
+  Object.assign(v, {a: S.num.trim() || '[было]', z: S.num2.trim() || '[стало]', lab: S.label.trim()});
   v.main = S.kind === 'stat' ? `${S.num.trim()} ${S.label.trim()}`.trim() : S.title.trim();
   let t = '';
   for (let i = 0; i < 8; i++) { const list = TPL[key]; t = list[Math.floor(Math.random() * list.length)](v); if (t !== lastGen) break; }
