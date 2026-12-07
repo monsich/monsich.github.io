@@ -130,6 +130,8 @@ details.tg[open]{padding-bottom:16px}details.tg[open]>*:not(summary){margin-bott
       <p class="note">Нажми на номер — слайд откроется в превью, его можно проверить.</p>
       <div class="chips" id="carN"></div>
       <div class="btns"><button class="big sm" id="carDl" type="button">СКАЧАТЬ ВСЕ</button><button class="big sm ghost" id="carEx" type="button">ПРИМЕР: DAY 001</button></div>
+      <button class="big ghost" id="carVid" type="button">ВИДЕО ИЗ СЛАЙДОВ · MP4</button>
+      <p class="note">Слайды склеиваются в один ролик: каждый по 2,5 сек, текст выезжает, на смене — «вжух» и мягкий удар (звук — кнопкой «Звук» выше). Видео ТикТок раздаёт лучше, чем фото-карусель; этот же файл подходит для Shorts.</p>
     </details>
 
     <div class="f"><span>ТЕКСТ ПОСТА</span>
@@ -410,11 +412,31 @@ function soundTrack(ac, out, plan) {
     tone(H + .01, 'sine', 1320, 0, .03 * k, .02, 1.1); tone(H + .01, 'sine', 1980, 0, .015 * k, .02, 1.0);  // тихий звон после
   };
 }
-async function recordVideo() {
+// общая запись холста: at(t) рисует кадр, plans — звуковые события [{plan, off}]
+async function capture(DUR, at, plans) {
   const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4',
                  'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9', 'video/webm'];
   const type = window.MediaRecorder && C.captureStream && types.find(t => (SND || !/mp4a|opus/.test(t)) && MediaRecorder.isTypeSupported(t));
   if (!type) throw new Error('Этот браузер не умеет записывать видео. Открой генератор в Chrome');
+  let ac = null, st = null;
+  try {
+    at(0);
+    st = C.captureStream(30); let fire = null;
+    if (SND && /mp4a|opus|webm$|mp4$/.test(type)) { ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
+      const dest = ac.createMediaStreamDestination(), comp = ac.createDynamicsCompressor(), mg = ac.createGain(); mg.gain.value = .9;
+      comp.threshold.value = -10; comp.ratio.value = 8; comp.attack.value = .002; comp.release.value = .15; mg.connect(comp).connect(dest);
+      st = new MediaStream([...st.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+      const fs = plans.map(p => ({f: soundTrack(ac, mg, p.plan), off: p.off || 0})); fire = base => fs.forEach(p => p.f(base + p.off)); }
+    const rec = new MediaRecorder(st, {mimeType: type, videoBitsPerSecond: 10e6, audioBitsPerSecond: 192e3}), parts = [];
+    rec.ondataavailable = e => e.data.size && parts.push(e.data); const stopped = new Promise(r => rec.onstop = r);
+    rec.start();
+    await new Promise(done => { let t0 = 0; const step = now => { if (!t0) { t0 = now; fire && fire(ac.currentTime + .005); }
+      const t = (now - t0) / 1000; at(Math.min(t, DUR)); t < DUR ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
+    rec.stop(); await stopped;
+    return {blob: new Blob(parts, {type: type.split(';')[0]}), ext: type.includes('mp4') ? 'mp4' : 'webm'};
+  } finally { st && st.getTracks().forEach(t => t.stop()); ac && ac.close(); }
+}
+async function recordVideo() {
   const o = {num: S.num, num2: S.num2}, a = numParse(S.num), z = numParse(S.num2), from = S.kind === 'cmp' && a ? a.v : 0;
   const fit = {num: o.num.trim(), num2: o.num2.trim()};
   ANIM = {noText: true, fit}; render();
@@ -430,22 +452,21 @@ async function recordVideo() {
   // тики там, где счётчик проходит i/N пути: ease обратная → время
   const N = 14, plan = counts ? {ticks: Array.from({length: N}, (_, i) => C0 + (CL - .09) * Math.pow(i / N, 1.7)), hit: C0 + CL, whoosh: true}
                               : {ticks: [], whoosh: true, hit: .4, soft: true};
-  let ac = null, st = null;
+  try { return await capture(DUR, at, [{plan}]); } finally { ANIM = null; render(); }
+}
+// карусель → один ролик: каждый слайд SL сек, фон сменяется резко, текст выезжает с «вжухом»
+async function recordCarousel(sl) {
+  const keep = Object.assign({}, S), SL = 2.5, HOLD = .6, DUR = sl.length * SL + HOLD, fit = {num: '', num2: ''}, bgs = [];
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
   try {
-    at(0);
-    st = C.captureStream(30); let fire = null;
-    if (SND && /mp4a|opus|webm$|mp4$/.test(type)) { ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
-      const dest = ac.createMediaStreamDestination(), comp = ac.createDynamicsCompressor(), mg = ac.createGain(); mg.gain.value = .9;
-      comp.threshold.value = -10; comp.ratio.value = 8; comp.attack.value = .002; comp.release.value = .15; mg.connect(comp).connect(dest);
-      st = new MediaStream([...st.getVideoTracks(), ...dest.stream.getAudioTracks()]); fire = soundTrack(ac, mg, plan); }
-    const rec = new MediaRecorder(st, {mimeType: type, videoBitsPerSecond: 10e6, audioBitsPerSecond: 192e3}), parts = [];
-    rec.ondataavailable = e => e.data.size && parts.push(e.data); const stopped = new Promise(r => rec.onstop = r);
-    rec.start();
-    await new Promise(done => { let t0 = 0; const step = now => { if (!t0) { t0 = now; fire && fire(ac.currentTime + .005); }
-      const t = (now - t0) / 1000; at(Math.min(t, DUR)); t < DUR ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
-    rec.stop(); await stopped;
-    return {blob: new Blob(parts, {type: type.split(';')[0]}), ext: type.includes('mp4') ? 'mp4' : 'webm'};
-  } finally { st && st.getTracks().forEach(t => t.stop()); ac && ac.close(); ANIM = null; render(); }
+    for (const x of sl) { Object.assign(S, {kind: 'text'}, x); ANIM = {noText: true, fit}; render();
+      const c = document.createElement('canvas'); c.width = C.width; c.height = C.height; c.getContext('2d').drawImage(C, 0, 0); bgs.push(c); }
+    const at = t => { const i = Math.min(sl.length - 1, Math.floor(t / SL)), u = t - i * SL;
+      Object.assign(S, {kind: 'text'}, sl[i]); const a = ease(u / .45);
+      ANIM = {bg: bgs[i], fit, a, dy: (1 - a) * (S.fmt === 'post' ? 24 : 48)}; render(); };
+    const plans = sl.map((_, i) => ({off: i * SL, plan: {ticks: [], whoosh: true, hit: .4, soft: i < sl.length - 1}}));
+    return await capture(DUR, at, plans);
+  } finally { ANIM = null; Object.assign(S, keep); sync(); }
 }
 const sndUI = () => $('sndb').textContent = SND ? 'ЗВУК: ВКЛ' : 'ЗВУК: ВЫКЛ'; sndUI();
 $('sndb').onclick = () => { SND = !SND; localStorage.setItem('monsik-snd', SND ? 'on' : 'off'); sndUI(); };
@@ -488,6 +509,13 @@ $('carDl').onclick = async () => { const sl = carParse(); if (!sl.length) return
   // на телефоне — одним «Поделиться» (сразу в галерею или в ТикТок), иначе по одному в загрузки
   if (navigator.canShare && navigator.canShare({files})) { try { await navigator.share({files}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   for (const f of files) { dlFile(f, f.name); await sleep(350); } toast('Скачано слайдов: ' + files.length); };
+$('carVid').onclick = async () => { const sl = carParse(); if (!sl.length) return toast('Сначала впиши слайды — по одному в строке');
+  const btn = $('carVid'), was = btn.textContent; btn.disabled = true; btn.textContent = 'ЗАПИСЫВАЮ… ' + Math.round(sl.length * 2.5 + .6) + ' СЕК, НЕ ЗАКРЫВАЙ';
+  try { const {blob: b, ext} = await recordCarousel(sl), f = new File([b], 'monsik_' + ({story: 'story_', tt: 'tiktok_'}[S.fmt] || 'post_') + 'carousel.' + ext, {type: b.type});
+    if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f]}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    dlFile(f, f.name); toast(ext === 'mp4' ? 'Видео сохранено в загрузки' : 'Сохранено в webm: если ТТ не примет, запиши в Chrome на ПК'); }
+  catch (e) { toast(e.message || 'Не получилось записать видео'); }
+  finally { btn.disabled = false; btn.textContent = was; } };
 const fname = () => 'monsik_' + ({story: 'story_', tt: 'tiktok_'}[S.fmt] || 'post_') + ((S.tag || 'post').toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_|_$/g, '') || 'post') + '.png';
 const blob = () => new Promise(r => C.toBlob(r, 'image/png'));
 $('dl').onclick = async () => { const b = await blob(), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Сохранено в загрузки'); };
